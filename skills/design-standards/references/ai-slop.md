@@ -7,7 +7,7 @@ The defaults that make an interface, a page or a piece of writing read as machin
 
 **Standing rule for this category.** Any new AI-slop tell goes here, not only in the Visual category.
 
-9 patterns. Use when: always, for any new screen: the tells that make an interface look machine-made.
+10 patterns. Use when: always, for any new screen: the tells that make an interface look machine-made.
 
 ## Dashboard Tells
 
@@ -244,7 +244,7 @@ review pass, interface copy
 
 ## Quick Checklist
 
-**Don’t.** Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family above. Two lines are marked unverified, where the original claim has not been checked.
+**Don’t.** Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family. Two lines are marked unverified, where the original claim has not been checked.
 
 Do:
 - Add every new tell here as one line the moment it is spotted, in the entry for its family.
@@ -283,13 +283,29 @@ Avoid:
 - **Pricing.** A gradient button on every plan.
 - **Pricing.** A bare percent chip as the only statement of the saving.
 - **Cards.** A card around everything; a form section is not a card (fix in Card Treatment System, Visual entry 28).
+- **Pile-up.** Arrows on every button.
+- **Pile-up.** Little dots between words (macOS · Linux · Windows).
+- **Pile-up.** A small capitals label above every section.
+- **Pile-up.** A cream background by default.
+- **Pile-up.** One slanted word in the headline.
+- **Pile-up.** Sparkle icons, even on buttons with no AI behind them.
+- **Pile-up.** Numbered sections (01, 02, 03) with no sequence.
+- **Pile-up.** A pulsing green dot beside something that is not live.
+- **Pile-up.** The same fashionable high-contrast serif.
+- **Pile-up.** A coloured left border on every quote and callout.
+- **Pile-up.** A pill above the headline (New, v2.4).
+- **Pile-up.** Every section sliding up and fading in on scroll.
+- **Pile-up.** Dithered, grainy images as texture.
+- **Pile-up.** The word quiet.
+- **Pile-up.** The word real (the real work).
+- **Pile-up.** Two-word sentences in pairs (One gateway. Every agent.).
 
 Note: **A review aid, not a detector.** A hit means a default nobody decided, not proof that a machine made it.
 
 Code (TEXT):
 
 ```
-AI SLOP CHECKLIST (33 lines, paste-ready)
+AI SLOP CHECKLIST (49 lines, paste-ready)
 DASHBOARD
 [ ] a gradient header that encodes nothing
 [ ] four accent colours on four stat tiles
@@ -331,4 +347,71 @@ PRICING PAGE
 [ ] a bare percent chip as the only statement of the saving
 CARDS
 [ ] a card around everything (a form section is not a card)
+THE PILE-UP (three or more with no reason)
+[ ] arrows on every button
+[ ] little dots between words (macOS · Linux · Windows)
+[ ] a small capitals label above every section
+[ ] a cream background by default
+[ ] one slanted word in the headline
+[ ] sparkle icons, even on buttons with no AI behind them
+[ ] numbered sections (01, 02, 03) with no sequence
+[ ] a pulsing green dot beside something that is not live
+[ ] the same fashionable high-contrast serif
+[ ] a coloured left border on every quote and callout
+[ ] a pill above the headline (New, v2.4)
+[ ] every section sliding up and fading in on scroll
+[ ] dithered, grainy images as texture
+[ ] the word quiet
+[ ] the word real (the real work)
+[ ] two-word sentences in pairs (One gateway. Every agent.)
+```
+
+## The AI Pile-Up
+
+**Don’t.** Let the default touches of a generated page gather on one screen. None of them is bad alone: a cream background, a serif headline or an arrow on a button can each be a good choice. Together, with no reason behind them, they are the look people now recognise at a glance.
+
+**Why it reads as machine-made.** Each touch is the most likely choice, so thousands of pages have made the same ones. A reader does not count them. They feel the sameness, and trust the page less.
+
+**Fix.** Count them. Keep any that has a reason you can say out loud, such as a brand colour that happens to be cream. If three or more are left with no reason, remove them one at a time, starting with the ones that claim something untrue: a live dot with nothing live, a made-up number, a New pill with no news.
+
+Avoid:
+- Arrows on every button. Fix: an arrow only where the link leads somewhere new.
+- Little dots between words (macOS · Linux · Windows). Fix: commas, a list, or plain spacing.
+- A small capitals label above every section. Fix: a label only where the heading needs one.
+- A cream background by default. Fix: a background chosen for this brand.
+- One slanted word in the headline. Fix: emphasis from the words, or from weight.
+- Sparkle icons, even on buttons with no AI behind them. Fix: an icon for what the button does.
+- Numbered sections (01, 02, 03) with no sequence. Fix: numbers only for real steps.
+- A pulsing green dot beside something that is not live. Fix: a status only when it reads real data.
+- The same fashionable high-contrast serif. Fix: a typeface with a reason.
+- A coloured left border on every quote and callout. Fix: a callout that earns its place, styled from the tokens.
+- A pill above the headline (New, v2.4). Fix: a pill only for real news, linked to it.
+- Every section sliding up and fading in on scroll. Fix: content that is simply there.
+- Dithered, grainy images as texture. Fix: a real picture of the product.
+- The word quiet. Fix: the specific benefit.
+- The word real (the real work). Fix: name the work.
+- Two-word sentences in pairs (One gateway. Every agent.). Fix: one full sentence that says what it does.
+
+Note: **Four more belong to the same pile and are covered elsewhere.** Everything in a card (Cards); Blurry glows behind the hero (Landing page); Three icon cards in a row (Landing page); Made-up statistics (Landing page). This is an editing aid drawn from what reviewers notice, not a measured list, and one hit proves nothing.
+
+Code (TEXT):
+
+```
+review pass, the pile-up: three or more with no reason is too many
+[ ] Arrows on every button
+[ ] Little dots between words (macOS · Linux · Windows)
+[ ] A small capitals label above every section
+[ ] A cream background by default
+[ ] One slanted word in the headline
+[ ] Sparkle icons, even on buttons with no AI behind them
+[ ] Numbered sections (01, 02, 03) with no sequence
+[ ] A pulsing green dot beside something that is not live
+[ ] The same fashionable high-contrast serif
+[ ] A coloured left border on every quote and callout
+[ ] A pill above the headline (New, v2.4)
+[ ] Every section sliding up and fading in on scroll
+[ ] Dithered, grainy images as texture
+[ ] The word quiet
+[ ] The word real (the real work)
+[ ] Two-word sentences in pairs (One gateway. Every agent.)
 ```

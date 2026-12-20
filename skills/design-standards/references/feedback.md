@@ -247,17 +247,34 @@ Position toasts deliberately (bottom-right on desktop, a top-edge banner on mobi
 
 **Timing, controls and type markers.** Info and success toasts stay about 4 seconds, warnings about 7, and an error toast never dismisses itself: it waits until the person acknowledges it, because an error that leaves on its own takes the fix with it. Every toast has a visible close button, and on touch screens it can also be swiped away. Mark the type with an icon plus a coloured left border of about 3 to 4px, not a background tint alone, which fades in dark mode and says little to a colour-blind reader. When a toast enters or leaves, the others in the stack slide to their new places on a short spring (about 300ms, little or no overshoot) instead of jumping; under reduced motion they move without it.
 
+**Long enough to read.** Four seconds is the floor, not the answer: add one second for every ten words, so a 20-word message stays six seconds. Pause the timer while the pointer is over the toast, and also while the browser tab is hidden. If someone switches tabs, a running timer expires the message before they come back, so stop it when the page is hidden and carry on from the time left when they return.
+
+**One spot for the whole app.** Pick one position and use it everywhere, and never let a toast sit on top of the primary button, where it hides the next thing someone wants to click. Stack three at most, newest in front with the older ones tucked behind it; a column of ten toasts is a log, and nobody reads a log. When the same message fires again, update the toast already on screen and add a count (Saved ×3) instead of stacking a copy.
+
+**Undo, errors and screen readers.** A delete that can be reversed gets an Undo button inside the toast, with five to eight seconds to use it. An error that blocks the person never goes in a toast: it stays inline next to the field that failed and says what is wrong (Card number is one digit short). Give the toast container `role="status"` so a screen reader announces the message politely and focus stays where the person was working.
+
 Do:
 - Cap the stack at 3, pause on hover
 - Confirmation matches the action: inline flash, toast, destination context, or a batch summary count
 - About 4s for info, about 7s for warnings, errors until acknowledged
 - A close button on every toast, and swipe to dismiss on touch
 - Icon plus a coloured left border to mark the type; the stack slides on a short spring
+- 4 seconds plus 1 second for every 10 words
+- The timer pauses on hover and while the tab is hidden
+- One position across the whole app, clear of the primary button
+- Undo inside the toast for a reversible delete, for 5 to 8 seconds
+- A repeated message updates the toast and adds a count
+- `role="status"` on the container, so focus never moves
 
 Avoid:
 - An error toast that dismisses itself
 - Colour-only type signalling, no icon
 - Silent success, leaving someone to guess whether it actually worked
+- A blocking error in a toast; keep it inline by the field
+- A toast that covers the button someone needs next
+- Ten toasts in a column
+
+Variant: **Variants held here.** **Phone position.** Variant A: a top-edge banner. Use when: the app has a bottom tab bar or the keyboard is often open. Variant B: bottom centre. Use when: the bottom of the screen is free and the primary button is not down there. **Type marker.** Variant A: an icon plus a coloured left border. Use when: several types of toast can be on screen together. Variant B: the icon alone, with no coloured edge. Use when: the page already has callouts with coloured left borders, which have become a common generated look (The AI Pile-Up, AI Slop entry 10). Both kept on purpose.
 
 Code (JS):
 
@@ -286,6 +303,31 @@ toastEl.querySelector('.toast-close').onclick = () => dismiss(toastEl); // every
 .toast { border-left: 4px solid var(--type-colour); } /* plus the type icon, never tint alone */
 .toast-stack > * { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } /* the stack slides, never jumps */
 @media (prefers-reduced-motion: reduce) { .toast-stack > * { transition: none; } }
+```
+
+Code (JS + HTML: reading time, hidden tab, repeats):
+
+```js
+<!-- in the page from the start, so the first message is announced -->
+<div class="toast-stack" role="status"></div>
+
+const words = (s) => s.trim().split(/\s+/).length;
+const readingTime = (msg) => 4000 + Math.floor(words(msg) / 10) * 1000; // 4s + 1s per 10 words
+
+function pause(t) {
+  if (!t.timer) return;
+  clearTimeout(t.timer); t.timer = null;
+  t.left -= Date.now() - t.startedAt;
+}
+function resume(t) {
+  if (t.timer) return;
+  t.startedAt = Date.now();
+  t.timer = setTimeout(() => dismiss(t), t.left);
+}
+document.addEventListener('visibilitychange', () => toasts.forEach(document.hidden ? pause : resume));
+
+const same = toasts.find((t) => t.message === message);
+if (same) { same.count += 1; pause(same); same.left = readingTime(message); resume(same); } // Saved x3, never a second copy
 ```
 
 ## Undo UX

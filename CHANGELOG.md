@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.0 (20 Dec 2026)
+
+Two new rules, The AI Pile-Up and Small Transitions Worth Asking For, a much fuller Toast Notifications rule, and a note on starting from a component library.
+
+- The AI Pile-Up (new, AI Slop): sixteen default touches of generated pages, each with its fix. None is bad alone; three or more with no reason is the tell.
+- Small Transitions Worth Asking For (new, Motion): ten small transitions, from a switch that squashes to a hold-to-delete that drains back, with when to use them and when not to.
+- Toast Notifications: 4 seconds plus 1 second for every 10 words, a timer that pauses on hover and in a hidden tab, one position for the whole app, Undo for 5 to 8 seconds, a count instead of repeats, blocking errors inline and not in a toast, and announcements for screen readers. New variant notes on phone position and type marker.
+- Quick Checklist: sixteen pile-up lines, 49 in all.
+- Design System Kit: start generated screens from a component library, with the project's own tokens on it.
+
 ## 1.6.1 (19 Nov 2026)
 
 Dropdown Design: the caret moves closer to the edge.

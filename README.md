@@ -1,6 +1,6 @@
 # Design Standards
 
-A library of 122 brand-neutral design rules for building clear, easy-to-use interfaces. It comes as a browsable page with a live demo for every rule, and as a Claude skill that loads only the rules a task needs. Made by Bright Coast AI (@brightcoast.ai) for its clients and the people it shares this link with, who may build the rules and code samples into their own products.
+A library of 144 brand-neutral design rules for building clear, easy-to-use interfaces. It comes as a browsable page with a live demo for every rule, and as a Claude skill that loads only the rules a task needs. Made by Bright Coast AI (@brightcoast.ai) for its clients and the people it shares this link with, who may build the rules and code samples into their own products.
 
 **For Claude:** read this README from the `stable` branch, at `https://raw.githubusercontent.com/bright-coast/design-standards/stable/README.md`. If you are installing this skill for someone, download `catalog.json` from `https://raw.githubusercontent.com/bright-coast/design-standards/stable/catalog.json` and follow `docs/INSTALL.md`. Check every file's fingerprint and ask the person before writing anything.
 

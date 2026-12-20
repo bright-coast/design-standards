@@ -738,6 +738,24 @@
   .destr-btn.holding .ring { transform: scaleX(1); }
   .destr-btn span.lbl { position: relative; }
 
+  /* Small transitions demo: a knob that squashes, and a hold that drains back */
+  .ct-row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+  .ct-toggle { display: inline-flex; cursor: pointer; }
+  .ct-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ct-toggle i { display: block; position: relative; width: 48px; height: 28px; border-radius: 14px; background: var(--a-border); transition: background-color 250ms ease-out; }
+  .ct-toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .ct-toggle input:checked + i { background: var(--a-accent); }
+  .ct-toggle input:checked + i::after { transform: translateX(20px); animation: ct-on 280ms ease-out; }
+  .ct-toggle input:not(:checked) + i::after { animation: ct-off 280ms ease-out; }
+  .ct-toggle input:focus-visible + i { outline: 2px solid var(--a-ink); outline-offset: 2px; }
+  @keyframes ct-on { 0% { transform: translateX(0); } 50% { transform: translateX(10px) scaleX(1.3); } 100% { transform: translateX(20px); } }
+  @keyframes ct-off { 0% { transform: translateX(20px); } 50% { transform: translateX(10px) scaleX(1.3); } 100% { transform: translateX(0); } }
+  .ct-hold { position: relative; overflow: hidden; font: inherit; font-size: 13px; font-weight: 500; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #c0392b; color: #c0392b; background: var(--a-card); cursor: pointer; }
+  .ct-hold::before { content: ""; position: absolute; inset: 0; background: rgb(192 57 43 / .18); transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-out; }
+  .ct-hold:active::before { transform: scaleX(1); transition: transform 800ms linear; }
+  .ct-hold span { position: relative; }
+  @media (prefers-reduced-motion: reduce) { .ct-toggle input + i::after { animation: none !important; } .ct-hold::before, .ct-toggle i { transition: none; } }
+
   .drag-zones { display: flex; gap: 12px; }
   .drag-zone { flex: 1; min-height: 90px; border: 1.5px dashed var(--a-border); border-radius: 8px; padding: 10px; }
   .drag-zone.over { border-color: var(--a-accent); background: color-mix(in srgb, var(--a-accent) 8%, transparent); }
@@ -995,14 +1013,14 @@
 <div class="container">
 
   <section class="hero">
-    <div class="eyebrow">Reference &middot; v1.6.1</div>
+    <div class="eyebrow">Reference &middot; v1.7.0</div>
     <h1>Design Standards</h1>
-    <p class="hero-sub">A working library of 142 design rules for building clear, easy-to-use interfaces. Every rule has a live demo, a short explanation, what to do and what to avoid, and a code sketch. Neutral by design: the rules never choose your colours, fonts or brand.</p>
+    <p class="hero-sub">A working library of 144 design rules for building clear, easy-to-use interfaces. Every rule has a live demo, a short explanation, what to do and what to avoid, and a code sketch. Neutral by design: the rules never choose your colours, fonts or brand.</p>
     <div class="hero-invoke">
       <span class="invoke-pill">&quot;apply the design standards to &lt;screen&gt;&quot;</span>
     </div>
     <div class="hero-meta">
-      <div class="hero-meta-item"><span class="num">142</span><span class="lbl">Patterns, each with a live demo</span></div>
+      <div class="hero-meta-item"><span class="num">144</span><span class="lbl">Patterns, each with a live demo</span></div>
       <div class="hero-meta-item"><span class="num">9</span><span class="lbl">Categories</span></div>
     </div>
   </section>
@@ -1010,7 +1028,7 @@
   <section class="part" id="full-library">
 <div class="part-head">
       <h2>Pattern library</h2>
-      <span class="part-status">142 patterns &middot; 9 categories</span>
+      <span class="part-status">144 patterns &middot; 9 categories</span>
     </div>
     <p class="part-dek">Every pattern has a live demo, a short rule, what to do and what to avoid, and a code sketch. Where sources disagree, each variant is kept and labelled with when to use it.</p>
 
@@ -2988,8 +3006,12 @@ input[aria-invalid="true"] { border-color: var(--danger); } <span class="cm">/* 
 <div class="lib-pattern-body">
 <p>Position toasts deliberately (bottom-right on desktop, a top-edge banner on mobile) and never dead-centre over active content, where they block exactly what someone is trying to look at. Match the dismiss timing to severity: a routine confirmation clears in a few seconds, a warning holds longer or waits for a manual dismiss. Cap the visible stack at three and pause the auto-dismiss timer on hover so a toast doesn&rsquo;t vanish mid-read, and always pair colour with an icon; colour alone is the same accessibility failure it is everywhere else in this document. The right confirmation still depends on what just happened. An inline edit gets a quiet green flash plus a checkmark on the field itself for about 1.5 seconds, no toast needed. A form submit that keeps someone on the same page gets a toast plus a visible change in the data they're looking at. A form submit that navigates somewhere new shows the confirmation as context on the destination itself, &ldquo;Created John Smith&rdquo; at the top of his new record, rather than a toast that's already gone by the time the new page renders. A batch action gets a plain summary count, &ldquo;Suspended 12 users&rdquo;, not a silent redirect that leaves someone guessing whether it worked.</p>
 <p><strong>Timing, controls and type markers.</strong> Info and success toasts stay about 4 seconds, warnings about 7, and an error toast never dismisses itself: it waits until the person acknowledges it, because an error that leaves on its own takes the fix with it. Every toast has a visible close button, and on touch screens it can also be swiped away. Mark the type with an icon plus a coloured left border of about 3 to 4px, not a background tint alone, which fades in dark mode and says little to a colour-blind reader. When a toast enters or leaves, the others in the stack slide to their new places on a short spring (about 300ms, little or no overshoot) instead of jumping; under reduced motion they move without it.</p>
+<p><strong>Long enough to read.</strong> Four seconds is the floor, not the answer: add one second for every ten words, so a 20-word message stays six seconds. Pause the timer while the pointer is over the toast, and also while the browser tab is hidden. If someone switches tabs, a running timer expires the message before they come back, so stop it when the page is hidden and carry on from the time left when they return.</p>
+<p><strong>One spot for the whole app.</strong> Pick one position and use it everywhere, and never let a toast sit on top of the primary button, where it hides the next thing someone wants to click. Stack three at most, newest in front with the older ones tucked behind it; a column of ten toasts is a log, and nobody reads a log. When the same message fires again, update the toast already on screen and add a count (Saved &times;3) instead of stacking a copy.</p>
+<p><strong>Undo, errors and screen readers.</strong> A delete that can be reversed gets an Undo button inside the toast, with five to eight seconds to use it. An error that blocks the person never goes in a toast: it stays inline next to the field that failed and says what is wrong (Card number is one digit short). Give the toast container <code class="tok">role="status"</code> so a screen reader announces the message politely and focus stays where the person was working.</p>
 </div>
-<ul class="lib-dodont"><li><span class="mk">&check;</span>Cap the stack at 3, pause on hover</li><li><span class="mk">&check;</span>Confirmation matches the action: inline flash, toast, destination context, or a batch summary count</li><li><span class="mk">&check;</span>About 4s for info, about 7s for warnings, errors until acknowledged</li><li><span class="mk">&check;</span>A close button on every toast, and swipe to dismiss on touch</li><li><span class="mk">&check;</span>Icon plus a coloured left border to mark the type; the stack slides on a short spring</li><li class="avoid"><span class="mk">&times;</span>An error toast that dismisses itself</li><li class="avoid"><span class="mk">&times;</span>Colour-only type signalling, no icon</li><li class="avoid"><span class="mk">&times;</span>Silent success, leaving someone to guess whether it actually worked</li></ul>
+<ul class="lib-dodont"><li><span class="mk">&check;</span>Cap the stack at 3, pause on hover</li><li><span class="mk">&check;</span>Confirmation matches the action: inline flash, toast, destination context, or a batch summary count</li><li><span class="mk">&check;</span>About 4s for info, about 7s for warnings, errors until acknowledged</li><li><span class="mk">&check;</span>A close button on every toast, and swipe to dismiss on touch</li><li><span class="mk">&check;</span>Icon plus a coloured left border to mark the type; the stack slides on a short spring</li><li><span class="mk">&check;</span>4 seconds plus 1 second for every 10 words</li><li><span class="mk">&check;</span>The timer pauses on hover and while the tab is hidden</li><li><span class="mk">&check;</span>One position across the whole app, clear of the primary button</li><li><span class="mk">&check;</span>Undo inside the toast for a reversible delete, for 5 to 8 seconds</li><li><span class="mk">&check;</span>A repeated message updates the toast and adds a count</li><li><span class="mk">&check;</span><code class="tok">role="status"</code> on the container, so focus never moves</li><li class="avoid"><span class="mk">&times;</span>An error toast that dismisses itself</li><li class="avoid"><span class="mk">&times;</span>Colour-only type signalling, no icon</li><li class="avoid"><span class="mk">&times;</span>Silent success, leaving someone to guess whether it actually worked</li><li class="avoid"><span class="mk">&times;</span>A blocking error in a toast; keep it inline by the field</li><li class="avoid"><span class="mk">&times;</span>A toast that covers the button someone needs next</li><li class="avoid"><span class="mk">&times;</span>Ten toasts in a column</li></ul>
+<div class="variant-note"><b>Variants held here.</b> <strong>Phone position.</strong> Variant A: a top-edge banner. Use when: the app has a bottom tab bar or the keyboard is often open. Variant B: bottom centre. Use when: the bottom of the screen is free and the primary button is not down there. <strong>Type marker.</strong> Variant A: an icon plus a coloured left border. Use when: several types of toast can be on screen together. Variant B: the icon alone, with no coloured edge. Use when: the page already has callouts with coloured left borders, which have become a common generated look (The AI Pile-Up, AI Slop entry 10). Both kept on purpose.</div>
 </div>
 <div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">JS</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="kw">const</span> queue = [];
 <span class="kw">function</span> <span class="fn">pushToast</span>(toast) {
@@ -3010,6 +3032,26 @@ toastEl.querySelector(<span class="str">'.toast-close'</span>).onclick = () => d
 .toast { border-left: 4px solid var(--type-colour); } <span class="cm">/* plus the type icon, never tint alone */</span>
 .toast-stack > * { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } <span class="cm">/* the stack slides, never jumps */</span>
 @media (prefers-reduced-motion: reduce) { .toast-stack > * { transition: none; } }</code></pre></div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">JS + HTML: reading time, hidden tab, repeats</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="cm">&lt;!-- in the page from the start, so the first message is announced --&gt;</span>
+&lt;div class="toast-stack" role="status"&gt;&lt;/div&gt;
+
+<span class="kw">const</span> words = (s) =&gt; s.trim().split(/\s+/).length;
+<span class="kw">const</span> readingTime = (msg) =&gt; <span class="num">4000</span> + Math.floor(words(msg) / <span class="num">10</span>) * <span class="num">1000</span>; <span class="cm">// 4s + 1s per 10 words</span>
+
+<span class="kw">function</span> <span class="fn">pause</span>(t) {
+  <span class="kw">if</span> (!t.timer) <span class="kw">return</span>;
+  clearTimeout(t.timer); t.timer = <span class="kw">null</span>;
+  t.left -= Date.now() - t.startedAt;
+}
+<span class="kw">function</span> <span class="fn">resume</span>(t) {
+  <span class="kw">if</span> (t.timer) <span class="kw">return</span>;
+  t.startedAt = Date.now();
+  t.timer = setTimeout(() =&gt; dismiss(t), t.left);
+}
+document.addEventListener(<span class="str">'visibilitychange'</span>, () =&gt; toasts.forEach(document.hidden ? pause : resume));
+
+<span class="kw">const</span> same = toasts.find((t) =&gt; t.message === message);
+<span class="kw">if</span> (same) { same.count += <span class="num">1</span>; pause(same); same.left = readingTime(message); resume(same); } <span class="cm">// Saved x3, never a second copy</span></code></pre></div>
 </div>
 
 <div class="lib-pattern" id="lp-undo">
@@ -3331,8 +3373,9 @@ img, video { filter: brightness(0.9); } <span class="cm">/* dim photos to about 
 <div class="lib-pattern-head"><span class="lib-pattern-num">06</span><h4>Design System Kit</h4></div>
 <div class="lib-pattern-body">
 <p>Semantic tokens like <code class="tok">--brand</code> or <code class="tok">--error</code> survive a rebrand or a dark-mode pass because the name describes the role, not the literal colour behind it; hardcoded hex scattered across components has to be found and changed one at a time. Build a numbered colour scale (50 through 900) for every hue rather than a handful of arbitrary shades, and a 4px spacing scale so every gap in the product traces back to one shared rhythm. Define components as combinations of variant/size/state rather than one-off classes per screen.</p>
+<p><strong>Start from real components, not from one prompt.</strong> Interfaces generated as loose HTML invent new spacing, type and states on every screen. Give the generator a component library to arrange instead, and choose how much is already decided. An unstyled, accessible library (Base UI, for example) brings behaviour and keyboard support and leaves the look to you. A styled starter (shadcn/ui, for example) brings a sensible default look as well. A heavily styled effects library suits one marketing section, never a whole product. Whichever you pick, put the project&rsquo;s own tokens on it before the second screen, because an untouched default theme is its own generic look.</p>
 </div>
-<ul class="lib-dodont"><li><span class="mk">&check;</span>Numbered colour scale + 4px spacing scale</li><li class="avoid"><span class="mk">&times;</span>Hardcoded hex and eyeballed gaps</li></ul>
+<ul class="lib-dodont"><li><span class="mk">&check;</span>Numbered colour scale + 4px spacing scale</li><li><span class="mk">&check;</span>A component library chosen before the first generated screen, carrying the project&rsquo;s own tokens</li><li class="avoid"><span class="mk">&times;</span>Hardcoded hex and eyeballed gaps</li><li class="avoid"><span class="mk">&times;</span>A component kit shipped with its default theme untouched</li></ul>
 <div class="variant-note"><b>8px unit versus 4px steps, two variants.</b> Variant A: a 4px scale (4, 8, 12, 16, 24), as above. Use when: dense product UI such as tables, forms and toolbars, where 12px and other in-between steps are needed. Variant B: one 8px unit and only its multiples (8, 16, 24, 32, 48). Use when: marketing pages and roomier layouts, where fewer, bigger steps keep the rhythm obvious. Either way, 4px is reserved for small adjustments inside a component, never between sections. Both kept on purpose.</div>
 </div>
 <div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">CSS</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code>:root {
@@ -4239,7 +4282,7 @@ Character: warm and encouraging, progress never guilt
     </div>
 
     <div class="lib-cat" id="lib-motion">
-      <div class="lib-cat-head"><h3>Motion</h3><span class="lib-cat-count">6 patterns</span></div>
+      <div class="lib-cat-head"><h3>Motion</h3><span class="lib-cat-count">7 patterns</span></div>
 <p class="lib-cat-dek">The smallest category, but the one where a wrong number is felt by everyone even when nobody can name what&rsquo;s off.</p>
 <div class="lib-pattern" id="lp-animation-timing">
 <div class="demo"><div class="demo-toolbar"><span class="demo-label">Staggered entrance, ~50ms apart</span></div><div class="demo-stage" data-demo-theme="light"><div class="a-frame">
@@ -4437,6 +4480,52 @@ document.startViewTransition(() =&gt; {
 
 @view-transition { navigation: auto; } <span class="cm">/* on both pages: cross-document, no framework */</span>
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }</code></pre></div>
+</div>
+
+<div class="lib-pattern" id="lp-crafted-transitions">
+<div class="demo"><div class="demo-toolbar"><span class="demo-label">Flip the switch, then press and let go</span></div><div class="demo-stage" data-demo-theme="light"><div class="a-frame"><div class="ct-row">
+  <label class="ct-toggle"><input type="checkbox" role="switch" aria-label="Email alerts"><i></i></label>
+  <button class="ct-hold" type="button"><span>Hold to delete</span></button>
+</div></div></div></div>
+<div>
+<div class="lib-pattern-head"><span class="lib-pattern-num">07</span><h4>Small Transitions Worth Asking For</h4></div>
+<div class="lib-pattern-body">
+<p>Generated interfaces rarely include these unless someone asks for them by name. Each one shows what just happened or what is about to happen, and that is what earns it a place. The numbers are starting points; tune them by eye.</p>
+<p><strong>On controls.</strong> <strong>1. Toggle squash:</strong> the knob stretches by about a third while it slides, then lands round. <strong>2. Hold to confirm:</strong> the fill grows while the button is held and drains back the moment it is let go, which makes deletes safer (see <a href="#lp-destructive">Destructive Actions</a>). <strong>3. Magnetic button:</strong> the button leans a few pixels towards the cursor and its label leans slightly further. <strong>4. Tab pill glide:</strong> the front edge of the active pill moves first and the back edge catches up, so the pill stretches in the direction of travel.</p>
+<p><strong>On loading and opening.</strong> <strong>5. Skeleton handoff:</strong> the shimmer sweep itself uncovers the real content, with no hard swap. <strong>6. Button to progress:</strong> the button becomes the progress bar, then turns back into the button. <strong>7. Origin-aware menu:</strong> the menu grows out of the button that opened it. <strong>8. Search expand:</strong> the search icon slides aside as it unrolls into the field.</p>
+<p><strong>On play.</strong> <strong>9. Velocity tilt:</strong> the value bubble on a slider swings with the speed of the drag and settles upright when the drag stops. <strong>10. Liquid heart:</strong> a like fills as a glass does, sloshes once and settles. These two and the magnetic button are decoration, so spend them on one moment and never on a control people use all day.</p>
+</div>
+<ul class="lib-dodont"><li><span class="mk">&check;</span>Choose the one or two that explain something on this screen</li><li><span class="mk">&check;</span>Animate <code class="tok">transform</code>, <code class="tok">opacity</code> and <code class="tok">clip-path</code> so the motion stays smooth</li><li><span class="mk">&check;</span>Reduced motion gets the end state straight away</li><li><span class="mk">&check;</span>Hold to confirm also works from the keyboard, with the key held down</li><li class="avoid"><span class="mk">&times;</span>All ten on one page</li><li class="avoid"><span class="mk">&times;</span>A magnetic pull on touch screens, where there is no cursor to lean towards</li><li class="avoid"><span class="mk">&times;</span>A button that loses its accessible name while it is a progress bar</li></ul>
+<div class="caveat-box"><b>Craft, not a checklist.</b> Nine of these ten can be removed and the screen still works. Origin-aware menus are the exception, and worth doing everywhere (Motion That Stays Cheap, entry 05).</div>
+</div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">CSS + JS</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="cm">/* 1. toggle squash: stretched in the middle, round at the end */</span>
+@keyframes knob-on { 50% { transform: translateX(10px) scaleX(1.3); } 100% { transform: translateX(20px); } }
+
+<span class="cm">/* 2. hold to confirm: slow to fill, quick to drain */</span>
+.hold::before { transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-out; }
+.hold:active::before { transform: scaleX(1); transition: transform 800ms linear; }
+
+<span class="cm">/* 4. tab pill glide: the leading edge is quicker than the trailing edge (moving right) */</span>
+.pill { clip-path: inset(0 var(--right) 0 var(--left) round 8px); transition: --right 180ms ease-out, --left 300ms ease-out; }
+@property --left { syntax: "&lt;length&gt;"; inherits: false; initial-value: 0px; }
+@property --right { syntax: "&lt;length&gt;"; inherits: false; initial-value: 0px; }
+
+<span class="cm">/* 5. skeleton handoff: content uncovered by the same sweep */</span>
+.content.ready { animation: uncover 500ms ease-out; }
+@keyframes uncover { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+<span class="cm">// 3. magnetic button: mouse only, a few pixels, the label slightly further</span>
+<span class="kw">if</span> (matchMedia(<span class="str">'(hover: hover) and (prefers-reduced-motion: no-preference)'</span>).matches) {
+  wrap.onpointermove = (e) =&gt; {
+    <span class="kw">const</span> r = wrap.getBoundingClientRect(); <span class="cm">// measure the still wrapper, not the moving button</span>
+    <span class="kw">const</span> x = (e.clientX - r.left - r.width / <span class="num">2</span>) * <span class="num">0.12</span>;
+    btn.style.transform = `translateX(${x}px)`;
+    label.style.transform = `translateX(${x * <span class="num">0.5</span>}px)`;
+  };
+  wrap.onpointerleave = () =&gt; { btn.style.transform = label.style.transform = <span class="str">''</span>; };
+}
+
+@media (prefers-reduced-motion: reduce) { .knob, .pill, .content.ready { animation: none; transition: none; } }</code></pre></div>
 </div>
     </div>
 
@@ -4872,7 +4961,7 @@ chunk(<span class="str">'4155550123'</span>); <span class="cm">// "415 555 0123"
     </div>
 
     <div class="lib-cat" id="lib-ai-slop">
-      <div class="lib-cat-head"><h3>AI Slop: What Not To Do</h3><span class="lib-cat-count">9 patterns</span></div>
+      <div class="lib-cat-head"><h3>AI Slop: What Not To Do</h3><span class="lib-cat-count">10 patterns</span></div>
 <p class="lib-cat-dek">The defaults that make an interface, a page or a piece of writing read as machine-made, gathered in one place so they can be checked for on purpose. Each entry leads with the thing not to do, says why it reads as generated, and gives the one-line fix. AI Dashboard Tells (Visual, entry 21), AI Landing Page Tells (Visual, entry 22) and Chat UI System (Interaction, entry 23) keep their full write-ups where they are; the entries here point to them and add no new tell. Read every entry as a stylistic baseline to deviate from deliberately, not as a test for who or what made something: the strongest pushback on these tells (major-brand tools also use shadows, per-card icon colours and gradients) is recorded under AI Dashboard Tells and applies to the whole category.</p>
 <div class="variant-note"><b>Standing rule for this category.</b> Any new AI-slop tell goes here, not only in the Visual category.</div>
 <div class="lib-pattern" id="lp-slop-dashboard">
@@ -5060,7 +5149,7 @@ test: would this draft be equally plausible under 50 other people's names? If ye
 </div>
 
 <div class="lib-pattern" id="lp-slop-checklist">
-<div class="demo"><div class="demo-toolbar"><span class="demo-label">Every tell, counted by family</span></div><div class="demo-stage" data-demo-theme="light"><div class="a-frame"><div style="display:flex;flex-direction:column;gap:7px;max-width:250px;">
+<div class="demo"><div class="demo-toolbar"><span class="demo-label">Every tell, counted by family</span></div><div class="demo-stage" data-demo-theme="light"><div class="a-frame"><div style="display:flex;flex-direction:column;gap:7px;max-width:310px;">
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Dashboard</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:50px;"></i><span class="a-ink2">5</span></div>
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Landing page</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:50px;"></i><span class="a-ink2">5</span></div>
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Typography</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:10px;"></i><span class="a-ink2">1</span></div>
@@ -5069,16 +5158,17 @@ test: would this draft be equally plausible under 50 other people's names? If ye
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Writing and copy</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:80px;"></i><span class="a-ink2">8</span></div>
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Pricing page</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:50px;"></i><span class="a-ink2">5</span></div>
   <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Cards</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:10px;"></i><span class="a-ink2">1</span></div>
+  <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--a-ink);"><span style="width:98px;flex:none;">Pile-up</span><i style="display:block;height:8px;border-radius:4px;background:var(--a-accent);width:160px;"></i><span class="a-ink2">16</span></div>
 </div></div></div></div>
 <div>
 <div class="lib-pattern-head"><span class="lib-pattern-num">09</span><h4>Quick Checklist</h4></div>
 <div class="lib-pattern-body">
-<p><strong>Don&rsquo;t.</strong> Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family above. Two lines are marked unverified, where the original claim has not been checked.</p>
+<p><strong>Don&rsquo;t.</strong> Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family. Two lines are marked unverified, where the original claim has not been checked.</p>
 </div>
-<ul class="lib-dodont"><li><span class="mk">&check;</span><span>Add every new tell here as one line the moment it is spotted, in the entry for its family.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A gradient header that encodes nothing.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> Four accent colours on four stat tiles.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> Every stat at the same size and weight.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A drop shadow on every card.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A templated greeting and a bare delta (&ldquo;Welcome back, Jordan&rdquo;, &ldquo;+12.5% from last month&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> An adjective-plus-noun headline (&ldquo;Supercharge your workflow with AI&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> An ambient glow behind the hero.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> Two equal-weight calls to action, both left-aligned.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> A trust number nobody can check (&ldquo;Trusted by 10,000+ teams&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> Icon-plus-adjective feature cards.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Typography.</strong> One line height on everything (unverified).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> Messages from one sender not grouped.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A timestamp on every bubble.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A spinner while a sent message waits for the server.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A list that jumps to the bottom on every new message.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A typing indicator away from the thread.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A composer that grows until it pushes the thread out of view.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Decorative motion.</strong> Choreography after the job is done (the OTP orbit flourish).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Decorative motion.</strong> A glowing visual that carries no information.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> The words genuinely, honestly and straightforward (unverified source).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> The negation pivot (&ldquo;not X, not Y, but Z&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Hero-line openers and hooks (&ldquo;X is broken.&rdquo;, &ldquo;Here&rsquo;s the thing.&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Rule-of-three beats, parallel negation lists and one sentence per line.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> A first sentence that restates the heading (heading echo).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Fake candour openers (&ldquo;Honestly?&rdquo;, &ldquo;Here&rsquo;s the thing&rdquo;, &ldquo;Let&rsquo;s be real&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Strawman openers (&ldquo;This isn&rsquo;t about X. It&rsquo;s about Y.&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Fake options nobody would pick, laid out so one looks obvious.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> Three identical pricing tiers.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A badge on every pricing card.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> Twelve repeated check marks per tier.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A gradient button on every plan.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A bare percent chip as the only statement of the saving.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Cards.</strong> A card around everything; a form section is not a card (fix in Card Treatment System, Visual entry 28).</span></li></ul>
+<ul class="lib-dodont"><li><span class="mk">&check;</span><span>Add every new tell here as one line the moment it is spotted, in the entry for its family.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A gradient header that encodes nothing.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> Four accent colours on four stat tiles.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> Every stat at the same size and weight.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A drop shadow on every card.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Dashboard.</strong> A templated greeting and a bare delta (&ldquo;Welcome back, Jordan&rdquo;, &ldquo;+12.5% from last month&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> An adjective-plus-noun headline (&ldquo;Supercharge your workflow with AI&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> An ambient glow behind the hero.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> Two equal-weight calls to action, both left-aligned.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> A trust number nobody can check (&ldquo;Trusted by 10,000+ teams&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Landing page.</strong> Icon-plus-adjective feature cards.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Typography.</strong> One line height on everything (unverified).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> Messages from one sender not grouped.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A timestamp on every bubble.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A spinner while a sent message waits for the server.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A list that jumps to the bottom on every new message.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A typing indicator away from the thread.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Chat UI.</strong> A composer that grows until it pushes the thread out of view.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Decorative motion.</strong> Choreography after the job is done (the OTP orbit flourish).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Decorative motion.</strong> A glowing visual that carries no information.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> The words genuinely, honestly and straightforward (unverified source).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> The negation pivot (&ldquo;not X, not Y, but Z&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Hero-line openers and hooks (&ldquo;X is broken.&rdquo;, &ldquo;Here&rsquo;s the thing.&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Rule-of-three beats, parallel negation lists and one sentence per line.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> A first sentence that restates the heading (heading echo).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Fake candour openers (&ldquo;Honestly?&rdquo;, &ldquo;Here&rsquo;s the thing&rdquo;, &ldquo;Let&rsquo;s be real&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Strawman openers (&ldquo;This isn&rsquo;t about X. It&rsquo;s about Y.&rdquo;).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Writing.</strong> Fake options nobody would pick, laid out so one looks obvious.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> Three identical pricing tiers.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A badge on every pricing card.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> Twelve repeated check marks per tier.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A gradient button on every plan.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pricing.</strong> A bare percent chip as the only statement of the saving.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Cards.</strong> A card around everything; a form section is not a card (fix in Card Treatment System, Visual entry 28).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Arrows on every button.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Little dots between words (macOS &middot; Linux &middot; Windows).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> A small capitals label above every section.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> A cream background by default.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> One slanted word in the headline.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Sparkle icons, even on buttons with no AI behind them.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Numbered sections (01, 02, 03) with no sequence.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> A pulsing green dot beside something that is not live.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> The same fashionable high-contrast serif.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> A coloured left border on every quote and callout.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> A pill above the headline (New, v2.4).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Every section sliding up and fading in on scroll.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Dithered, grainy images as texture.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> The word quiet.</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> The word real (the real work).</span></li><li class="avoid"><span class="mk">&times;</span><span><strong>Pile-up.</strong> Two-word sentences in pairs (One gateway. Every agent.).</span></li></ul>
 <div class="caveat-box"><b>A review aid, not a detector.</b> A hit means a default nobody decided, not proof that a machine made it.</div>
 </div>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">TEXT</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="cm">AI SLOP CHECKLIST (33 lines, paste-ready)</span>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">TEXT</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="cm">AI SLOP CHECKLIST (49 lines, paste-ready)</span>
 DASHBOARD
 [ ] a gradient header that encodes nothing
 [ ] four accent colours on four stat tiles
@@ -5119,13 +5209,64 @@ PRICING PAGE
 [ ] a gradient button on every plan
 [ ] a bare percent chip as the only statement of the saving
 CARDS
-[ ] a card around everything (a form section is not a card)</code></pre></div>
+[ ] a card around everything (a form section is not a card)
+THE PILE-UP (three or more with no reason)
+[ ] arrows on every button
+[ ] little dots between words (macOS &middot; Linux &middot; Windows)
+[ ] a small capitals label above every section
+[ ] a cream background by default
+[ ] one slanted word in the headline
+[ ] sparkle icons, even on buttons with no AI behind them
+[ ] numbered sections (01, 02, 03) with no sequence
+[ ] a pulsing green dot beside something that is not live
+[ ] the same fashionable high-contrast serif
+[ ] a coloured left border on every quote and callout
+[ ] a pill above the headline (New, v2.4)
+[ ] every section sliding up and fading in on scroll
+[ ] dithered, grainy images as texture
+[ ] the word quiet
+[ ] the word real (the real work)
+[ ] two-word sentences in pairs (One gateway. Every agent.)</code></pre></div>
+</div>
+
+<div class="lib-pattern" id="lp-slop-pile-up">
+<div class="demo"><div class="demo-toolbar"><span class="demo-label">Same offer, the pile removed</span></div><div class="demo-stage" data-demo-theme="light"><div class="a-frame"><div class="vd-row" style="gap:14px;flex-wrap:wrap;align-items:flex-start;">
+  <div class="vd-col"><div style="width:150px;padding:12px;border-radius:8px;background:#F4F1EA;border-left:3px solid #C2603A;"><div style="font-size:8px;letter-spacing:.12em;color:#8A4B2E;">&#9679; NEW &middot; V2.4</div><div style="font-family:Georgia,serif;font-size:17px;line-height:1.15;color:#2B2320;margin-top:6px;">The quiet way to <i style="color:#A34A26;">invoice.</i></div><span style="display:inline-block;margin-top:9px;padding:5px 9px;border-radius:6px;background:#2B2320;color:#fff;font-size:10px;">Start free &#10024; &rarr;</span></div><span class="vd-caption">Seven touches, no reasons</span></div>
+  <div class="vd-col"><div style="width:150px;padding:12px;border-radius:8px;background:var(--a-card);border:1px solid var(--a-border);"><div style="font-size:16px;font-weight:700;line-height:1.2;color:var(--a-ink);">Send an invoice in under a minute</div><span style="display:inline-block;margin-top:9px;padding:5px 9px;border-radius:6px;background:var(--a-accent);color:#fff;font-size:10px;">Create an invoice</span></div><span class="vd-caption">What it does, one action</span></div>
+</div></div></div></div>
+<div>
+<div class="lib-pattern-head"><span class="lib-pattern-num">10</span><h4>The AI Pile-Up</h4></div>
+<div class="lib-pattern-body">
+<p><strong>Don&rsquo;t.</strong> Let the default touches of a generated page gather on one screen. None of them is bad alone: a cream background, a serif headline or an arrow on a button can each be a good choice. Together, with no reason behind them, they are the look people now recognise at a glance.</p>
+<p><strong>Why it reads as machine-made.</strong> Each touch is the most likely choice, so thousands of pages have made the same ones. A reader does not count them. They feel the sameness, and trust the page less.</p>
+<p><strong>Fix.</strong> Count them. Keep any that has a reason you can say out loud, such as a brand colour that happens to be cream. If three or more are left with no reason, remove them one at a time, starting with the ones that claim something untrue: a live dot with nothing live, a made-up number, a New pill with no news.</p>
+</div>
+<ul class="lib-dodont"><li class="avoid"><span class="mk">&times;</span>Arrows on every button. Fix: an arrow only where the link leads somewhere new.</li><li class="avoid"><span class="mk">&times;</span>Little dots between words (macOS &middot; Linux &middot; Windows). Fix: commas, a list, or plain spacing.</li><li class="avoid"><span class="mk">&times;</span>A small capitals label above every section. Fix: a label only where the heading needs one.</li><li class="avoid"><span class="mk">&times;</span>A cream background by default. Fix: a background chosen for this brand.</li><li class="avoid"><span class="mk">&times;</span>One slanted word in the headline. Fix: emphasis from the words, or from weight.</li><li class="avoid"><span class="mk">&times;</span>Sparkle icons, even on buttons with no AI behind them. Fix: an icon for what the button does.</li><li class="avoid"><span class="mk">&times;</span>Numbered sections (01, 02, 03) with no sequence. Fix: numbers only for real steps.</li><li class="avoid"><span class="mk">&times;</span>A pulsing green dot beside something that is not live. Fix: a status only when it reads real data.</li><li class="avoid"><span class="mk">&times;</span>The same fashionable high-contrast serif. Fix: a typeface with a reason.</li><li class="avoid"><span class="mk">&times;</span>A coloured left border on every quote and callout. Fix: a callout that earns its place, styled from the tokens.</li><li class="avoid"><span class="mk">&times;</span>A pill above the headline (New, v2.4). Fix: a pill only for real news, linked to it.</li><li class="avoid"><span class="mk">&times;</span>Every section sliding up and fading in on scroll. Fix: content that is simply there.</li><li class="avoid"><span class="mk">&times;</span>Dithered, grainy images as texture. Fix: a real picture of the product.</li><li class="avoid"><span class="mk">&times;</span>The word quiet. Fix: the specific benefit.</li><li class="avoid"><span class="mk">&times;</span>The word real (the real work). Fix: name the work.</li><li class="avoid"><span class="mk">&times;</span>Two-word sentences in pairs (One gateway. Every agent.). Fix: one full sentence that says what it does.</li></ul>
+<div class="caveat-box"><b>Four more belong to the same pile and are covered elsewhere.</b> Everything in a card (Cards); Blurry glows behind the hero (Landing page); Three icon cards in a row (Landing page); Made-up statistics (Landing page). This is an editing aid drawn from what reviewers notice, not a measured list, and one hit proves nothing.</div>
+</div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-panel-lang">TEXT</span><button class="code-toggle" type="button"><span class="txt">Show code</span><span class="chev">▾</span></button></div><pre><code><span class="cm">review pass, the pile-up: three or more with no reason is too many</span>
+[ ] Arrows on every button
+[ ] Little dots between words (macOS &middot; Linux &middot; Windows)
+[ ] A small capitals label above every section
+[ ] A cream background by default
+[ ] One slanted word in the headline
+[ ] Sparkle icons, even on buttons with no AI behind them
+[ ] Numbered sections (01, 02, 03) with no sequence
+[ ] A pulsing green dot beside something that is not live
+[ ] The same fashionable high-contrast serif
+[ ] A coloured left border on every quote and callout
+[ ] A pill above the headline (New, v2.4)
+[ ] Every section sliding up and fading in on scroll
+[ ] Dithered, grainy images as texture
+[ ] The word quiet
+[ ] The word real (the real work)
+[ ] Two-word sentences in pairs (One gateway. Every agent.)</code></pre></div>
 </div>
     </div>
   </section>
 
   <footer class="doc-footer">
-    <p>Design Standards v1.6.1 &middot; @brightcoast.ai</p>
+    <p>Design Standards v1.7.0 &middot; @brightcoast.ai</p>
     <p>Copyright 2026 Bright Coast AI. For Bright Coast AI clients and people Bright Coast AI has given this link to. You may build what you find here into your own work; you may not republish or resell the material itself. See LICENSE at github.com/bright-coast/design-standards.</p>
     <p>Install and update steps: github.com/bright-coast/design-standards</p>
   </footer>

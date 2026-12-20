@@ -1,13 +1,13 @@
 {
-  "version": "1.6.1",
+  "version": "1.7.0",
   "files": [
     {
       "path": "skills/design-standards/SKILL.md",
-      "sha256": "75f6685d33a1394529c7c481e6dcbff01fee0f63f797bc2bc35fb205acf1d68d"
+      "sha256": "46f44ad75083433a3e2a193016feefb936d57f6d9447751c106b10cdc5214a3a"
     },
     {
       "path": "skills/design-standards/references/ai-slop.md",
-      "sha256": "923386ac9bc7d1c1aef5c119ddbcfb8197090ae4d3330cb97e25d22e3cd50193"
+      "sha256": "a4f9aeed481ef4b71d0bc6aeacb804066601020e78bda00329826686bbf206ca"
     },
     {
       "path": "skills/design-standards/references/content.md",
@@ -15,7 +15,7 @@
     },
     {
       "path": "skills/design-standards/references/feedback.md",
-      "sha256": "d3dc718401cd5a2aecbc3fd5e46d0d9ab0d2ac48202abbe916a782f295207925"
+      "sha256": "449d049499f99b4b10b13dd7dcc16b46544e0aaa90ee42837cd881b480f59b05"
     },
     {
       "path": "skills/design-standards/references/forms.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "skills/design-standards/references/motion.md",
-      "sha256": "2111a641126aea53254c8da8b419a7caa7ade0effa901f28e81a490b0917b1e0"
+      "sha256": "b3abfb9d7c693fafa5c699d5a35515ef856b8f1e0484cf2772b22f806093acd6"
     },
     {
       "path": "skills/design-standards/references/navigation.md",
@@ -43,7 +43,7 @@
     },
     {
       "path": "skills/design-standards/references/visual.md",
-      "sha256": "000ee62ea940a033120f094709858849153888994cffb14992fe46485b613ea0"
+      "sha256": "c4e0db2bb1a7319ad3d4751cc6bef8a1addb0206b2eb1ea47ce141381f60abef"
     }
   ]
 }

@@ -5,7 +5,7 @@ category: ai-slop
 order: 9
 ---
 ## Rule
-<p><strong>Don&rsquo;t.</strong> Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family above. Two lines are marked unverified, where the original claim has not been checked.</p>
+<p><strong>Don&rsquo;t.</strong> Ship a screen, a page or a piece of copy that trips any of these lines without having decided it on purpose. This is the whole category as one line per tell, grouped by family, for a fast review pass. The fix for each line is in the entry for its family. Two lines are marked unverified, where the original claim has not been checked.</p>
 ## Do
 - <span>Add every new tell here as one line the moment it is spotted, in the entry for its family.</span>
 ## Avoid
@@ -42,10 +42,26 @@ order: 9
 - <span><strong>Pricing.</strong> A gradient button on every plan.</span>
 - <span><strong>Pricing.</strong> A bare percent chip as the only statement of the saving.</span>
 - <span><strong>Cards.</strong> A card around everything; a form section is not a card (fix in Card Treatment System, Visual entry 28).</span>
+- <span><strong>Pile-up.</strong> Arrows on every button.</span>
+- <span><strong>Pile-up.</strong> Little dots between words (macOS &middot; Linux &middot; Windows).</span>
+- <span><strong>Pile-up.</strong> A small capitals label above every section.</span>
+- <span><strong>Pile-up.</strong> A cream background by default.</span>
+- <span><strong>Pile-up.</strong> One slanted word in the headline.</span>
+- <span><strong>Pile-up.</strong> Sparkle icons, even on buttons with no AI behind them.</span>
+- <span><strong>Pile-up.</strong> Numbered sections (01, 02, 03) with no sequence.</span>
+- <span><strong>Pile-up.</strong> A pulsing green dot beside something that is not live.</span>
+- <span><strong>Pile-up.</strong> The same fashionable high-contrast serif.</span>
+- <span><strong>Pile-up.</strong> A coloured left border on every quote and callout.</span>
+- <span><strong>Pile-up.</strong> A pill above the headline (New, v2.4).</span>
+- <span><strong>Pile-up.</strong> Every section sliding up and fading in on scroll.</span>
+- <span><strong>Pile-up.</strong> Dithered, grainy images as texture.</span>
+- <span><strong>Pile-up.</strong> The word quiet.</span>
+- <span><strong>Pile-up.</strong> The word real (the real work).</span>
+- <span><strong>Pile-up.</strong> Two-word sentences in pairs (One gateway. Every agent.).</span>
 ## Extra: caveat-box
 <div class="caveat-box"><b>A review aid, not a detector.</b> A hit means a default nobody decided, not proof that a machine made it.</div>
 ## Code: TEXT
-<pre><code><span class="cm">AI SLOP CHECKLIST (33 lines, paste-ready)</span>
+<pre><code><span class="cm">AI SLOP CHECKLIST (49 lines, paste-ready)</span>
 DASHBOARD
 [ ] a gradient header that encodes nothing
 [ ] four accent colours on four stat tiles
@@ -86,4 +102,21 @@ PRICING PAGE
 [ ] a gradient button on every plan
 [ ] a bare percent chip as the only statement of the saving
 CARDS
-[ ] a card around everything (a form section is not a card)</code></pre>
+[ ] a card around everything (a form section is not a card)
+THE PILE-UP (three or more with no reason)
+[ ] arrows on every button
+[ ] little dots between words (macOS &middot; Linux &middot; Windows)
+[ ] a small capitals label above every section
+[ ] a cream background by default
+[ ] one slanted word in the headline
+[ ] sparkle icons, even on buttons with no AI behind them
+[ ] numbered sections (01, 02, 03) with no sequence
+[ ] a pulsing green dot beside something that is not live
+[ ] the same fashionable high-contrast serif
+[ ] a coloured left border on every quote and callout
+[ ] a pill above the headline (New, v2.4)
+[ ] every section sliding up and fading in on scroll
+[ ] dithered, grainy images as texture
+[ ] the word quiet
+[ ] the word real (the real work)
+[ ] two-word sentences in pairs (One gateway. Every agent.)</code></pre>

@@ -189,11 +189,15 @@ Code (CSS):
 
 Semantic tokens like `--brand` or `--error` survive a rebrand or a dark-mode pass because the name describes the role, not the literal colour behind it; hardcoded hex scattered across components has to be found and changed one at a time. Build a numbered colour scale (50 through 900) for every hue rather than a handful of arbitrary shades, and a 4px spacing scale so every gap in the product traces back to one shared rhythm. Define components as combinations of variant/size/state rather than one-off classes per screen.
 
+**Start from real components, not from one prompt.** Interfaces generated as loose HTML invent new spacing, type and states on every screen. Give the generator a component library to arrange instead, and choose how much is already decided. An unstyled, accessible library (Base UI, for example) brings behaviour and keyboard support and leaves the look to you. A styled starter (shadcn/ui, for example) brings a sensible default look as well. A heavily styled effects library suits one marketing section, never a whole product. Whichever you pick, put the project’s own tokens on it before the second screen, because an untouched default theme is its own generic look.
+
 Do:
 - Numbered colour scale + 4px spacing scale
+- A component library chosen before the first generated screen, carrying the project’s own tokens
 
 Avoid:
 - Hardcoded hex and eyeballed gaps
+- A component kit shipped with its default theme untouched
 
 Variant: **8px unit versus 4px steps, two variants.** Variant A: a 4px scale (4, 8, 12, 16, 24), as above. Use when: dense product UI such as tables, forms and toolbars, where 12px and other in-between steps are needed. Variant B: one 8px unit and only its multiples (8, 16, 24, 32, 48). Use when: marketing pages and roomier layouts, where fewer, bigger steps keep the rhythm obvious. Either way, 4px is reserved for small adjustments inside a component, never between sections. Both kept on purpose.
 
