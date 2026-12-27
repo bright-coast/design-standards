@@ -9,14 +9,14 @@
       "id": "design-standards",
       "name": "Design Standards",
       "status": "ready",
-      "version": "1.7.0",
-      "sha256": "46f44ad75083433a3e2a193016feefb936d57f6d9447751c106b10cdc5214a3a",
+      "version": "1.8.0",
+      "sha256": "c58bed6bce8d84fd4fc81995e22837cf24f3619231987962d8e7420a954c79ba",
       "category": "Building",
       "summary": "Gives Claude a library of design rules for building clear, easy-to-use interfaces, loaded one category at a time, plus a checklist of the tells that make a screen look machine-made. It applies whenever you ask Claude to build, design, review or restyle a page, form, table or dashboard.",
       "needs": [],
       "offer_if": "builds or designs web pages, apps or dashboards",
       "path": "skills/design-standards/SKILL.md",
-      "changes": "Two new rules, The AI Pile-Up and Small Transitions Worth Asking For, a much fuller Toast Notifications rule, and a note on starting from a component library.",
+      "changes": "Eight new rules on where things sit on a screen, sharing and team pages, and eighteen rules made more specific with numbers.",
       "files": [
         {
           "path": "skills/design-standards/references/ai-slop.md",
@@ -28,15 +28,19 @@
         },
         {
           "path": "skills/design-standards/references/feedback.md",
-          "sha256": "449d049499f99b4b10b13dd7dcc16b46544e0aaa90ee42837cd881b480f59b05"
+          "sha256": "cfc9b9295a017581b37eb49037790282f705ae0bd022d32ceb34f14515f4cabc"
         },
         {
           "path": "skills/design-standards/references/forms.md",
-          "sha256": "898d86bfc89d2c6fe0020334727e0509f0658b0c6b9e2fddc314772178b6291e"
+          "sha256": "fbdbbdf098bc05cf463c0c822d0f31e7ce346e467364f74cf8dc8512d177d404"
+        },
+        {
+          "path": "skills/design-standards/references/interaction-2.md",
+          "sha256": "431f0b859694ce7c78ce852698430349e8c064908ca2a5af7884bb9e3892cb78"
         },
         {
           "path": "skills/design-standards/references/interaction.md",
-          "sha256": "760303c2f13d294f515d11d5ef5f8e56e9d0ebac8ba3c4bf66619c5a1f2bcde9"
+          "sha256": "b1fe051415d10ca94625ca2d68d47127fc0fbcdfd659df47f163b73d157d9909"
         },
         {
           "path": "skills/design-standards/references/motion.md",
@@ -48,15 +52,15 @@
         },
         {
           "path": "skills/design-standards/references/psychology.md",
-          "sha256": "7a1fed7add9c227a61dfb01546c9d46cb7346a6329ae17906832bf557fd05161"
+          "sha256": "52feb8408c6e4188e549d7454eaffc12ecae4d92b9306803ad431351744395ac"
         },
         {
           "path": "skills/design-standards/references/visual-2.md",
-          "sha256": "9b38b267c63633e80da10619e8721fc87701393a64752c4995578745d35fbf19"
+          "sha256": "bb5c20b799011e7c44c74d3a6670c0f704aeffc0e96465c6ab08ff78983a8fb2"
         },
         {
           "path": "skills/design-standards/references/visual.md",
-          "sha256": "c4e0db2bb1a7319ad3d4751cc6bef8a1addb0206b2eb1ea47ce141381f60abef"
+          "sha256": "c5c027e70a04ab2f3465dc8334c775fc8159e6239eaa61836c359ecd08c91d1a"
         }
       ]
     }

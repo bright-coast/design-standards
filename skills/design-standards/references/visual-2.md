@@ -5,56 +5,28 @@
 
 The layer people notice consciously least and judge most: colour, depth, spacing, and the perceptual rules underneath them.
 
-File 2 of 2: 17 of the 38 Visual patterns. Use when: colour, type, spacing, depth, icons and layout.
+File 2 of 2: 22 of the 44 Visual patterns. Use when: colour, type, spacing, depth, icons and layout.
 
-In this part: AI Landing Page Tells; Scanning Patterns; Typography as a System; Min-Width Zero for Grid and Flex Children; Equal-Height Cards in a Row; Pricing Table; Card Treatment System; Phone Check at 375px; 60-30-10 Colour Balance; Visual Character: One Decision per Axis; Project Design Contract; Stacked Priority Order; Avatar; CSS Layout Foundations; Optical Corrections; Glass Panels; Less Noise on a Busy Screen.
+In this part: Scanning Patterns; Typography as a System; Min-Width Zero for Grid and Flex Children; Equal-Height Cards in a Row; Pricing Table; Card Treatment System; Phone Check at 375px; 60-30-10 Colour Balance; Visual Character: One Decision per Axis; Project Design Contract; Stacked Priority Order; Avatar; CSS Layout Foundations; Optical Corrections; Glass Panels; Less Noise on a Busy Screen; The Visual Centre; Alignment: Few Edges, Shared; Visual Balance; The Rule of Thirds; Same or Clearly Different; Image Ratios.
 
-In `references/visual.md`: Border Radius; Charts That Lie; Color Accessibility; Dark Mode; Depth Layers; Design System Kit; Design Tokens; Gestalt Laws; Golden Ratio; Gradient Design; Grid System; Icon Design Rules; Perfect Card; Proximity Rule; Shadow Elevation; Visual Hierarchy; Von Restorff Effect; Z-Index Mastery; Tabular Numbers; Color System, Not Random Hex; AI Dashboard Tells.
-
-## AI Landing Page Tells
-
-The dashboard tells above have a landing-page equivalent: same underlying habit (decoration standing in for a real decision), different surface. **The headline**, an adjective stacked on a vague noun ("Supercharge your workflow with AI"), becomes an outcome stated in plain text, no adjective required. **The blur**, a big ambient gradient glow sitting behind the hero doing pure decoration, gets replaced by putting the colour ON the product screenshot itself, so the accent colour is attached to something real instead of floating in the background. **Two buttons**, a primary and secondary CTA rendered at equal visual weight (both solid, both bright), becomes one true primary (solid) and one visibly quieter secondary (text link or ghost button). **The proof**, a generic "trusted by 10,000+ teams" stat with no attribution, becomes one specific customer quote with a name, role, and face attached; a single credible quote reads as more real than a big round number nobody can check. **Feature cards**, a row of icon-plus-adjective cards (a lightning bolt next to "Fast"), becomes a card that shows the actual product screen doing the thing, not an icon standing in for it.
-
-Do:
-- Outcome stated in plain text, not an adjective+noun headline
-- Colour lives on the product shot, not an ambient background glow
-- One true primary CTA, one visibly quieter secondary
-- One named, attributed quote over an uncheckable round-number stat
-
-Avoid:
-- Two equal-weight CTAs, especially both left-aligned in a row (breaks the primary/secondary scan pattern)
-
-Code (CSS):
-
-```css
-/* tell 01, plain-text outcome headline, not an adjective+noun template */
-/* "Supercharge your workflow with AI" → "Close the month in one afternoon." */
-
-/* tell 02, colour lives on the product, not an ambient decorative glow */
-.hero { background: var(--surface-base); } /* not radial-gradient(...) behind the hero */
-.hero-product-shot .accent-el { background: var(--accent); }
-
-/* tell 03, one true primary CTA, one visibly quieter secondary */
-.cta-primary   { background: var(--accent); color: #fff; }
-.cta-secondary { background: transparent; text-decoration: underline; font-weight: 500; }
-
-/* tell 04, one attributed quote beats an uncheckable stat */
-/* "Trusted by 10,000+ teams" → quote + name + role + avatar */
-
-/* tell 05, feature cards show the product, not an icon+adjective */
-.feature-card__media { /* real product screenshot, not an icon glyph */ }
-```
+In `references/visual.md`: Border Radius; Charts That Lie; Color Accessibility; Dark Mode; Depth Layers; Design System Kit; Design Tokens; Gestalt Laws; Golden Ratio; Gradient Design; Grid System; Icon Design Rules; Perfect Card; Proximity Rule; Shadow Elevation; Visual Hierarchy; Von Restorff Effect; Z-Index Mastery; Tabular Numbers; Color System, Not Random Hex; AI Dashboard Tells; AI Landing Page Tells.
 
 ## Scanning Patterns
 
 Four scanning shapes cover almost every screen type, and mixing more than one on a single screen destroys scannability rather than adding polish. **F-pattern** suits text-heavy content: article lists, search results, inboxes, log views. Most important information sits top-left, with a horizontal scan across the top, a shorter secondary scan partway down, then a vertical scan down the left edge; headings have to actually carry visual weight for this to hold. **Z-pattern** suits marketing pages and single-screen UIs with few elements: landing pages, modals, empty states. Logo or identity sits top-left, primary action top-right, a diagonal scan runs through the middle, and the call-to-action lands bottom-right. **Layer-cake** fits dashboards: stacked horizontal sections that each scan independently, a KPI summary at the top, drill-down sections in priority order in the middle, secondary data and support links at the bottom. **Spotlight** fits detail pages: one subject identified prominently (avatar, name, status), actions for that subject grouped right next to its identity, related data below in collapsible sections. Pick the one that matches the content before laying anything out, not after the fact.
 
+**Writing for the F.** Eye tracking of people reading web pages found two sweeps across the top and then one down the left side, and about 69% of viewing time on the left half of the page. So put the key message in the first two lines, because the second sweep is already shorter. Start every heading with its two most informative words, since lower down only the left edge gets read. Put secondary content on the right. A heading or a visual every three to four paragraphs starts a new sweep. The F shape is what people do with plain walls of text: clear headings and lists change it for the better. In a right-to-left language, mirror it.
+
 Do:
 - One scanning pattern per screen, chosen before layout starts
 - F-pattern headings visually distinct enough to actually carry the scan
+- The key message in the first two lines
+- Headings that start with their two most informative words
+- A heading or visual every three to four paragraphs
 
 Avoid:
 - Two patterns fighting on one screen, e.g. a Z-pattern hero glued straight onto an F-pattern list with no visual break
+- The key message halfway down a wall of text
 
 Code (Notes):
 
@@ -272,6 +244,8 @@ A layout that fits the laptop breaks in five predictable spots on a 375px phone,
 
 **Three more checks.** Any horizontal row of steps, chips, tabs or badges either wraps or scrolls inside its own region, and never pushes the page wider than the screen. Full-height layouts use `100dvh`, not `100vh` or `h-screen`, because a phone browser’s bar comes and goes and `100vh` leaves the bottom of the layout hidden behind it. A label and a value that do not fit on one line stack, with the label above the value, rather than squeezing both into a cramped row.
 
+**Which viewport unit.** `100vh` on a phone is the height with the browser bars hidden, so it is too tall when they show. Keep it only as a fallback line. `100svh` is the height with the bars showing and never changes: use it when everything must fit, such as a hero with its button. `100dvh` follows the bars as they move: use it to fill the screen in an app layout, and expect the content to shift while scrolling. Use `min-height` rather than `height`, so content can grow. Use `width: 100%`, not `100vw`, which is 15 to 17px too wide wherever a classic scrollbar shows. Then open the keyboard on a real phone and check that the main button can still be reached.
+
 Do:
 - Under 640px, table rows become cards
 - Big figures on one line, capped at about 30px
@@ -281,6 +255,9 @@ Do:
 - Rows of steps, chips, tabs or badges that wrap or scroll in their own region
 - Full-height layouts at `100dvh`
 - A label above its value when the two do not fit on one line
+- 100svh when it must fit, 100dvh when it must fill, 100vh only as the fallback
+- min-height, so a full-height section can grow
+- The main button checked with the keyboard open
 
 Avoid:
 - A six-column table squeezed into 375px
@@ -288,6 +265,7 @@ Avoid:
 - A fixed bar covering the last row
 - `100vh` or `h-screen` on a full-height layout
 - A row of chips or tabs that makes the whole page scroll sideways
+- 100vw on a full-width section
 
 Variant: **Table-to-card breakpoint, two values.** This entry uses a 640px media query; the phone-table rules under Data Table (Interaction, entry 08) use a container query at about 700px. Both are demo numbers. Use the media query when the table spans the page; use the container query when the same table appears in panels of different widths.
 
@@ -463,15 +441,22 @@ An avatar always shows something. It falls back in a fixed order: the photo, the
 
 **Check what a ring already means.** In products where a coloured ring around an avatar means the person has a new story or update, a presence ring will be read that way. There, show presence with the small status dot instead.
 
+**Shape and proportions.** Circles are for people and rounded squares are for teams, companies and workspaces, so the shape alone says which one it is. Initials are set at about 40% of the avatar’s diameter. If the product needs a fourth size, 64px suits a profile header. A status dot, where one is used, is about a quarter of the avatar’s width, at the bottom right, with the same 2px ring in the surface colour.
+
 Do:
 - Photo, then initials, then a generic icon
 - Initials colour hashed from the name, from a contrast-checked palette
 - Groups capped at three to five, with +N for the rest
 - Presence as a dot where a ring already means something else
+- Circles for people, rounded squares for teams
+- Initials at about 40% of the diameter
 
 Avoid:
 - A broken image icon, or a colour that changes on every render
 - A separate presence badge on the avatar’s corner
+- A person and a company drawn in the same shape
+
+Variant: **Overlap in a stack, two variants.** Variant A: about 25%. Use when: faces must stay recognisable, at 32px and up. Variant B: about 30%, with +N after four. Use when: space is tight, as in a table cell. Both kept on purpose.
 
 Code (CSS):
 
@@ -566,12 +551,20 @@ A busy screen gets calmer by taking things away, not by adding more styling. Fou
 
 This works with Card Treatment System (entry 28), which picks a card’s border or shadow from its background and never nests cards.
 
+**Fewer borders, step by step.** Replace the line between two groups with about 24px of space. Replace a box with a small shift in background colour. Keep one divider per level: a card with a border and a line under every row draws its bottom edge twice. When a line has to stay, drop it to about 6 to 8% opacity. Tables keep their horizontal lines and lose the vertical ones, because aligned columns already separate themselves. Then a border is free to mean something: focus, or selection.
+
+**The one border that stays.** An input needs a visible edge, or it looks like plain text. Give that edge 3:1 contrast, not 8%. Faint dividers are fine only as decoration: when a line is the only thing telling two areas apart, it needs 3:1 too, or enough space to do the job without it.
+
 Do:
 - A white page where space does the grouping
 - One light card, on the main block only
 - Supporting text straight under the main figure, no inner frame
 - Row dividers that start at the text column
 - The next card peeking out instead of dots
+- Space or a background shift before a line
+- One divider per level, at about 6 to 8% opacity
+- Borders saved for focus and selection
+- Inputs with a 3:1 outline
 
 Avoid:
 - A grey page with a card and a shadow on every block
@@ -579,6 +572,9 @@ Avoid:
 - A line under a section title
 - Full-width dividers that run under the icons
 - Carousel dots under a card that already peeks
+- A border on the card and a line under its last row
+- Vertical lines in a table
+- An input with no visible edge
 
 Code (CSS):
 
@@ -591,4 +587,177 @@ Code (CSS):
 .row + .row .row-text { border-top: 1px solid var(--border); } /* the divider starts at the text; icons stay one column */
 .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
 .carousel > * { flex: 0 0 85%; scroll-snap-align: start; } /* the next card peeks, so no dots */
+```
+
+## The Visual Centre
+
+The middle of a box and the place that looks like the middle are not the same. The visual centre sits a little above the real one, so a block placed at exactly 50% looks as if it is sinking. The empty space underneath reads as ground.
+
+**Five placements.** **1. A lone block** (an empty state, a message on an empty page): lift it by about 5% of the container’s height. **2. A dialog:** put its centre about 45% from the top, not 50%. **3. A triangle** (a warning sign): it balances one third up from its base, so line that point up with the centre of its box, which moves the triangle up by about one sixth of its height. **4. A framed picture:** give the bottom margin more room than the top, for example 40px above and 56px below. **5. A launch screen:** set the logo just above the middle, at about 46%.
+
+**When not to lift.** The lift is for one block alone in a tall space. Keep exact centring inside small controls (a label in a button, an icon in a 40px square), where a 5% shift is under a pixel or two and simply looks like an error, and in rows, where neighbours need to line up. On a phone with the keyboard open, a dialog has to fit the space that is left before it can be placed nicely in it. Sideways nudges for play icons are in Optical Corrections.
+
+Do:
+- A lone block lifted by about 5% of the container height
+- A dialog centred about 45% from the top
+- A triangle lined up one third above its base
+- More margin below a framed picture than above it
+- A launch logo at about 46%
+
+Avoid:
+- An empty state at exactly 50%, which looks low
+- The lift applied inside buttons, rows or other small controls
+
+Code (CSS):
+
+```css
+.empty { min-height: 100%; display: grid; grid-template-rows: 9fr auto 11fr; } /* spare space splits 45 above, 55 below */
+.empty > * { grid-row: 2; justify-self: center; }
+
+.dialog { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); max-height: 85dvh; overflow: auto; }
+.warning-icon svg { transform: translateY(-16.7%); } /* one sixth of the triangle height, when the drawing fills its box */
+.framed { padding: 40px 40px 56px; }
+```
+
+## Alignment: Few Edges, Shared
+
+Every block draws an invisible vertical line down its left side. When a screen has five blocks and five of those lines, it looks broken even though each block is fine. Alignment is mostly the work of removing lines.
+
+**Five checks.** **1. Count the left edges:** one main edge per screen, and two or three in total at most. **2. Nearly aligned is the worst case:** a gap of 1 to 4px between two edges reads as a mistake, so either align them exactly or offset by 16px or more. **3. Use the 8px grid for edges:** insets of 16, 24 and 32 line up by themselves. **4. Text aligns left, numbers align right,** which covers almost every table column. **5. Nothing stands alone:** every element shares an edge with at least one other, because something aligned with nothing looks dropped there.
+
+Optical nudges of 1 or 2px, for a round icon or a play triangle, are not a breach of the second check: they exist to make edges look aligned (Optical Corrections).
+
+Do:
+- One main left edge, two or three edges in total
+- Edges that match exactly, or differ by 16px or more
+- Insets of 16, 24 or 32
+- Text left, numbers right
+- Every element sharing an edge with another
+
+Avoid:
+- Two edges 1 to 4px apart
+- An element lined up with nothing else on the screen
+
+Code (CSS):
+
+```css
+.screen { --inset: 24px; padding-inline: var(--inset); } /* one main edge, set once on the parent */
+.screen > * { margin-inline: 0; } /* blocks never add their own offset */
+.nested { padding-inline-start: 16px; } /* a second edge is a clear step, never 2 or 3px */
+td { text-align: start; }
+td.num { text-align: end; font-variant-numeric: tabular-nums; }
+```
+
+## Visual Balance
+
+A layout has weight, and the eye notices when it tips. Weight comes from size, darkness, strong colour and distance from the centre. Balance the weights, not the number of elements: one dark panel can outweigh six pale ones.
+
+**Working rules.** A small bright accent can balance a grey block three to four times its size. It works like a lever, so an element twice as far from the centre needs about half the weight. Fold the screen in half in your head: neither half should carry more than about 60% of the dark mass. Put slightly more of the mass in the lower half, so the screen feels grounded rather than top heavy.
+
+**How to test it.** Blur a screenshot, or squint. If one side goes dark and the other goes empty, move or lighten something. These numbers are guides for judging by eye, not something to calculate, and an app with a dark sidebar is a familiar exception: people read the sidebar as a frame around the page and judge the content area by itself.
+
+Do:
+- Weight judged by size, darkness, colour and distance from the centre
+- A small accent used to balance a large quiet block
+- No half with more than about 60% of the dark mass
+- A blur or squint test before calling a layout done
+
+Avoid:
+- Balancing by counting elements
+- All the heavy blocks on one side with nothing to answer them
+
+Code (CSS):
+
+```css
+/* Dev only: blur the page and look for a dark side */
+body.balance-check { filter: blur(12px) grayscale(1); }
+body.balance-check::after { /* the fold line */
+  content: ""; position: fixed; inset: 0 auto 0 50%; width: 1px; background: red;
+}
+```
+
+## The Rule of Thirds
+
+A horizon through the exact middle cuts an image into two equal halves and neither one wins. Split the frame three by three and put the subject on one of the four points where the lines cross.
+
+**On a screen.** Split a layout one third to two thirds instead of 50/50, because the unequal split says which side matters. Place horizons, image edges and dividers at a third of the height, never at half. Put a face or a product on a vertical third, with the open two thirds on the side it faces, so it looks into the page and toward the text. **The exception:** a single symmetric object belongs in the centre. Thirds are a convention that helps, not a law.
+
+Do:
+- The subject on a crossing point of a three by three grid
+- A 1/3 and 2/3 split when one side matters more
+- Open space on the side a face or product looks toward
+- One symmetric object left in the centre
+
+Avoid:
+- A horizon or divider at exactly half the height
+- A person looking out of the page, away from the headline
+
+Variant: **Thirds or the golden ratio, two variants.** Variant A: a 33/67 split. Use when: composing images and heroes, or when the columns must sit on a 12-column grid (4 and 8). Variant B: a 38/62 split (Golden Ratio). Use when: a text column and a side column feel too far apart at 33/67. Both kept on purpose; equal comparisons, such as two plans side by side, still get 50/50.
+
+Code (CSS):
+
+```css
+.hero { display: grid; grid-template-columns: 1fr 2fr; } /* the wide side is the one that matters */
+@media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
+.hero img { object-fit: cover; object-position: 33% 33%; } /* keep the subject on a third when the crop changes */
+```
+
+## Same or Clearly Different
+
+Two things that are almost the same look like a mistake. If two elements mean the same thing, make them identical. If they mean different things, make the difference obvious. A difference under about 10% reads as an error, not as a choice.
+
+**What obvious means, in numbers.** **Text:** a heading is at least 1.5 times its body text, 24 over 16, never 18 over 16. **Greys:** identical, or at least 15 points of lightness apart. **Gaps:** equal, or one is twice the other, never 12 next to 14. **Levels:** three or four clear levels per property (size, weight, colour, space) and nothing in between.
+
+The same test finds old mistakes quickly: list every size, grey and gap on a screen, and look for pairs that nearly match.
+
+Do:
+- Identical values for things that mean the same
+- A main heading at least 1.5 times its body text
+- Greys at least 15 points of lightness apart
+- Three or four levels per property
+
+Avoid:
+- 18px headings over 16px body text
+- A 12px gap next to a 14px gap
+- Two greys that nobody can tell apart
+
+Variant: **How big a step between text levels, two variants.** Variant A: at least 1.5 times. Use when: a heading sits directly on its body text and has to lead it. Variant B: 1.25 times per step (Typography as a System). Use when: stepping between neighbouring levels of a full scale, with weight adding to the difference; skip a step for the heading of a block and you land at about 1.56 times. Both kept on purpose.
+
+Code (CSS):
+
+```css
+:root {
+  --text: 16px; --title: 24px; /* 1.5 times, not 18px */
+  --gap: 12px; --gap-section: 24px; /* twice, not 14px */
+  --ink: oklch(25% 0 0); --ink-2: oklch(45% 0 0); /* 20 points apart; check 4.5:1 as well */
+}
+```
+
+## Image Ratios
+
+Images with mixed proportions make a grid look unfinished, however good each picture is. Decide the ratio by role, not by file.
+
+**1. Few ratios, one per role:** for example 1:1 for people and products, 4:3 for cards, 16:9 for video and wide covers. **2. Let CSS reserve the space:** set `aspect-ratio` (or width and height on the image), so nothing jumps while pictures load. **3. Crop, never stretch:** `object-fit: cover` fills the box without distorting. **4. Design for the tightest crop:** going from 16:9 to 1:1 loses about 44% of the width, so keep the subject well inside the centre, or set the focal point with `object-position`.
+
+Cover is for photos. A logo, a chart, a screenshot or a document needs all of its edges, so use `object-fit: contain` on a quiet background.
+
+Do:
+- One ratio per role across the whole product
+- Space reserved before the image loads
+- Photos cropped with cover, logos and charts shown whole with contain
+- The subject checked in the tightest crop
+
+Avoid:
+- Mixed ratios in one row of cards
+- A stretched or squashed image
+- Text baked into a picture that will be cropped
+
+Code (CSS):
+
+```css
+.avatar img { aspect-ratio: 1; }
+.card img { aspect-ratio: 4 / 3; }
+.cover img { aspect-ratio: 16 / 9; }
+.avatar img, .card img, .cover img { width: 100%; height: auto; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
 ```

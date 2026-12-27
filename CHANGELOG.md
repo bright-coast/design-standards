@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.8.0 (27 Dec 2026)
+
+Eight new rules on where things sit on a screen, sharing and team pages, and eighteen rules made more specific with numbers.
+
+- The Visual Centre (new, Visual): the point that looks like the middle is slightly above it. Lift a lone block by about 5%, a dialog to 45%, a launch logo to 46%, and leave more room below a framed picture.
+- Alignment: Few Edges, Shared (new, Visual): one main left edge, two or three in total, and never two edges 1 to 4px apart.
+- Visual Balance (new, Visual): balance weight, not the number of elements.
+- The Rule of Thirds (new, Visual): the subject on a crossing point, a 1/3 and 2/3 split, and when to centre anyway.
+- Same or Clearly Different (new, Visual): identical, or obviously different; almost the same looks like a mistake.
+- Image Ratios (new, Visual): one ratio per role, space reserved before loading, cover for photos and contain for logos and charts.
+- Share Dialog (new, Interaction): invited people and link access apart, a locked owner row, and an amber row that says who can open a public link.
+- Team Members Page (new, Forms): seats beside Invite, pending invites in their own section, and a last owner who cannot be removed.
+- Colour and depth: a grey scale of 9 to 11 steps by perceived lightness, a worked set of dark mode values, placeholders at 4.5:1, and a quick recipe for shadows.
+- Space and shape: spacing in numbers, one family of corners, fewer borders step by step, fixed gutters with a capped container, svh and dvh on phones, and how much bigger a circle is drawn than a square.
+- Components: avatar shapes and proportions, tooltip closing and touch, a search field that looks like search, table density as three linked values, touch minimums by platform, and optimistic updates while they wait.
+- Reading and honesty: writing headings for the F pattern, and four fake sale tricks in Dark Patterns.
+- New variant notes: thirds or golden ratio, heading step size, avatar overlap, shadow opacity and tooltip length.
+
 ## 1.7.0 (20 Dec 2026)
 
 Two new rules, The AI Pile-Up and Small Transitions Worth Asking For, a much fuller Toast Notifications rule, and a note on starting from a component library.

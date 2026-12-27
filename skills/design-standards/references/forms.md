@@ -5,7 +5,7 @@
 
 Data entry is where trust is won or lost fastest, a form that fights back gets abandoned.
 
-20 patterns. Use when: any input, validation, multi-step flow or settings screen.
+21 patterns. Use when: any input, validation, multi-step flow or settings screen.
 
 ## Autosave
 
@@ -718,4 +718,37 @@ Code (HTML):
 </ul>
 <button class="btn-primary">Send invoice</button>
 <button class="btn-outline">Download</button> <button class="btn-outline">Edit</button> <!-- quiet secondaries -->
+```
+
+## Team Members Page
+
+A members page quietly costs money when it hides things: an invite that expired a week ago, a seat limit people only meet when they hit it, a paid seat nobody has opened in three months.
+
+**Seven parts.** **1. Pending invites in their own section,** with their age and a Resend button; mixed into the members table, they look like people who already joined. **2. Seats beside the Invite button** (8 of 10 seats), so the limit is seen before it is reached. **3. One line per role** in the dropdown saying what it can do, such as who sees billing and who can delete the workspace; Admin and Member mean nothing alone. **4. Last active in relative time,** so a seat unused for three months stands out. **5. Remove lives in the row menu,** never as a button on every line, and its confirmation says what happens to that person’s projects. **6. Invites expire,** commonly after seven days, and the row shows when. **7. The last owner cannot be demoted or removed:** disable the control and say why, so they transfer ownership first.
+
+When invites are waiting, put that section above the members or show its count beside the page title. At the bottom of a long table nobody finds it. The per-document version of these rules is Share Dialog.
+
+Do:
+- Pending invites separate, with age, expiry and Resend
+- Seat count next to Invite
+- One plain line per role
+- Relative last active, with the full date on hover
+- Remove in the row menu, with a confirmation that says what happens to their work
+
+Avoid:
+- Expired invites with no way to send them again
+- A seat limit that first appears as an error
+- A way to leave a workspace with no owner
+
+Code (HTML):
+
+```html
+<header>
+  <h1>Members</h1>
+  <p>8 of 10 seats used</p> <button>Invite</button>
+</header>
+<section><h2>Pending invites (1)</h2> ... Sent 6 days ago, expires tomorrow <button>Resend</button></section>
+
+<select aria-describedby="owner-note" disabled><option>Owner</option></select>
+<p id="owner-note">Every workspace needs an owner. Transfer ownership first.</p>
 ```

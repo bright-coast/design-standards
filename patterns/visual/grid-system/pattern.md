@@ -10,6 +10,7 @@ order: 11
 <p>Write the one-column version first, then add columns at breakpoints. Starting from the single column keeps the narrow screen as the default, instead of a squeezed copy of the desktop.</p>
 <p><strong>Fluid values and container queries before more breakpoints.</strong> Sizes that should grow smoothly with the screen (gutters, section padding, display type) use <code class="tok">clamp()</code>, such as <code class="tok">clamp(16px, 4vw, 40px)</code>, instead of a new media query at every width. A component that can sit in panels of different widths (a card in a sidebar and in the main column) responds to its container with <code class="tok">@container</code>, not to the viewport, because the viewport says nothing about the space the component actually has. Keep media queries for page-level layout changes.</p>
 <p><strong>Keep a rem term in fluid type.</strong> A <code class="tok">clamp()</code> whose middle value is only <code class="tok">vw</code> ignores the browser&rsquo;s text size setting, so someone who zooms text to 200% sees no change. Mix a rem part into the middle value, such as <code class="tok">clamp(1.5rem, 1rem + 2vw, 3rem)</code>, and check the page with text zoomed to 200%.</p>
+<p><strong>Fixed gutters, capped container, cards that flow.</strong> Keep gutters at fixed sizes, for example 16px on a phone and 24px on a desktop, and let only the outer margins flex. Cap the container, not the page: the grid stops growing at about 1200px while backgrounds still run full width. Card lists can reflow without breakpoints using <code class="tok">repeat(auto-fit, minmax(min(100%, 16rem), 1fr))</code>. With <code class="tok">auto-fit</code>, a filter that leaves one card stretches it across the whole row; use <code class="tok">auto-fill</code> on any list that can be filtered, so cards keep their size.</p>
 ## Do
 - Collapse columns per breakpoint (12&rarr;6&rarr;4&rarr;1)
 - <span><code class="tok">scrollbar-gutter: stable</code> on any scrolling element, so nothing shifts when a scrollbar appears</span>
@@ -17,10 +18,14 @@ order: 11
 - The one-column version written first, with columns added at breakpoints
 - <span><code class="tok">clamp()</code> for sizes that grow with the screen, <code class="tok">@container</code> for components that live in panels of different widths</span>
 - Fluid type mixes rem into the middle value and still grows when text is zoomed
+- Fixed gutters, with the outer margins doing the flexing
+- A container capped at about 1200px
+- auto-fill on lists that can be filtered down to one card
 ## Avoid
 - A media query for every small size change
 - Breaking the grid before establishing it
 - A scrolling panel with no reserved gutter, so its content nudges sideways the moment a scrollbar appears
+- One leftover card stretched across the row
 ## Code: CSS
 <pre><code>.grid {
   display: grid;

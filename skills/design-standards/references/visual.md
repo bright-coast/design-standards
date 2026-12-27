@@ -5,17 +5,19 @@
 
 The layer people notice consciously least and judge most: colour, depth, spacing, and the perceptual rules underneath them.
 
-File 1 of 2: 21 of the 38 Visual patterns. Use when: colour, type, spacing, depth, icons and layout.
+File 1 of 2: 22 of the 44 Visual patterns. Use when: colour, type, spacing, depth, icons and layout.
 
-In this part: Border Radius; Charts That Lie; Color Accessibility; Dark Mode; Depth Layers; Design System Kit; Design Tokens; Gestalt Laws; Golden Ratio; Gradient Design; Grid System; Icon Design Rules; Perfect Card; Proximity Rule; Shadow Elevation; Visual Hierarchy; Von Restorff Effect; Z-Index Mastery; Tabular Numbers; Color System, Not Random Hex; AI Dashboard Tells.
+In this part: Border Radius; Charts That Lie; Color Accessibility; Dark Mode; Depth Layers; Design System Kit; Design Tokens; Gestalt Laws; Golden Ratio; Gradient Design; Grid System; Icon Design Rules; Perfect Card; Proximity Rule; Shadow Elevation; Visual Hierarchy; Von Restorff Effect; Z-Index Mastery; Tabular Numbers; Color System, Not Random Hex; AI Dashboard Tells; AI Landing Page Tells.
 
-In `references/visual-2.md`: AI Landing Page Tells; Scanning Patterns; Typography as a System; Min-Width Zero for Grid and Flex Children; Equal-Height Cards in a Row; Pricing Table; Card Treatment System; Phone Check at 375px; 60-30-10 Colour Balance; Visual Character: One Decision per Axis; Project Design Contract; Stacked Priority Order; Avatar; CSS Layout Foundations; Optical Corrections; Glass Panels; Less Noise on a Busy Screen.
+In `references/visual-2.md`: Scanning Patterns; Typography as a System; Min-Width Zero for Grid and Flex Children; Equal-Height Cards in a Row; Pricing Table; Card Treatment System; Phone Check at 375px; 60-30-10 Colour Balance; Visual Character: One Decision per Axis; Project Design Contract; Stacked Priority Order; Avatar; CSS Layout Foundations; Optical Corrections; Glass Panels; Less Noise on a Busy Screen; The Visual Centre; Alignment: Few Edges, Shared; Visual Balance; The Rule of Thirds; Same or Clearly Different; Image Ratios.
 
 ## Border Radius
 
 Nested corners follow real math: a card with 12px radius and 8px padding needs an inner element radius of exactly 4px (outer minus padding), or the inner corner reads as visually off even though nobody can say why. Pick one radius scale for the whole system (4/8/12/16, or similar) instead of eyeballing a number per component, and scale the radius up with element size; a tiny badge and a full page card at the same 8px radius look proportionally wrong on the smaller one. Radius is also a brand lever: sharp corners read technical/serious, generous rounding reads friendly/approachable, so pick deliberately.
 
 The full checklist has six rules. **Nested:** inner radius equals outer radius minus padding (a 12px card with 8px padding gets a 4px inner corner), so nested corners share one centre; otherwise the inner corner bulges. A border counts too: inner radius equals outer radius minus padding minus border width, so a 16px card with a 2px border and 8px padding gets a 6px inner corner. **Scale:** size sets the radius (for example small 4, medium 8, large 16, which are sample values), not 8px on everything; a chip and a modal do not share a corner. **Pill:** full radius is a shape, not a number, so use 9999px only on a single-line element such as a chip, avatar or toggle, never on a multi-line card. **Edges:** an element that touches an edge has no corner there, so a bottom sheet flush to the screen edge gets its top corners rounded and its bottom corners at zero. **Ring:** a selection ring drawn as its own box sits outside the element, so ring radius equals the inner radius plus the gap (8 inside and a 2px gap gives 10 out); if the corners pinch, flip the formula. **Images:** an edge-to-edge image in a rounded card is clipped by the card (`overflow: hidden`) so square image corners do not poke through; for an inset image, subtract the padding and apply the same nested rule.
+
+**One family of corners.** Choose sharp, soft or round and stay with it; mixed families look like three templates glued together. As a sample soft scale: about 6px for a chip, 8px for a field, 16px for a card and 24px for a sheet. A 24px card with 8px of padding holds a 16px button. A very round card starts to look like a giant button, so keep the roundest corners for things people press.
 
 Do:
 - Scale radius with element size
@@ -25,10 +27,12 @@ Do:
 - Pill radius (9999px) only on single-line shapes such as a chip, avatar or toggle
 - No rounded corner where an element touches an edge: a flush bottom sheet keeps only its top corners
 - A selection ring drawn as its own box gets the element’s radius plus the gap (8 inside, 10 out for a 2px gap)
+- One corner family for the whole product: sharp, soft or round
 
 Avoid:
 - Random per-component radius values
 - 9999px on a multi-line card
+- Sharp, soft and round corners mixed on one screen
 
 Code (CSS):
 
@@ -88,13 +92,18 @@ Contrast is always a ratio between a colour and whatever sits directly behind it
 
 **Large text** means about 24px at regular weight or about 19px (18.7px) bold. Only text at that size may drop to 3:1; anything smaller needs 4.5:1. **Text over an image** needs a scrim or a dark gradient under it (for example black at 40 to 60% across the part the text covers), and its contrast is measured at the lightest spot the text crosses, never against the image’s average colour. **Exempt from the minimums:** disabled or inactive controls, logos and wordmarks, and pure decoration. A muted disabled button is not a failure, though it still needs another cue (no hover, a not-allowed cursor, a reason nearby) that it is disabled. **Judge a colour in place:** neighbouring colours change how light or strong a colour looks (the same mid grey reads darker on white than on black), so check swatches on the real surface beside their real neighbours, not alone on an empty artboard.
 
+**The ones people miss.** Placeholders and captions are text, so they need 4.5:1 too. The border that marks a field needs 3:1. Test a button’s label on its own fill: a bright brand colour such as yellow, lime or light orange usually needs dark text, not white.
+
 Do:
 - Second signal (icon/pattern) with every colour cue
 - Text on an image sits on a scrim, checked at the lightest spot it crosses
+- Placeholders and captions at 4.5:1, field borders at 3:1
+- Dark labels on bright brand fills
 
 Avoid:
 - Red-vs-green as the only signal
 - Disabled controls and logos flagged as contrast failures
+- Grey text on a grey surface that nobody measured
 
 Code (JS):
 
@@ -121,16 +130,20 @@ Six rules, in full. **Near black, not black:** pure black saves OLED battery but
 
 **Follow the system setting in CSS.** Use `prefers-color-scheme` as the default trigger, with a stored user choice overriding it, and set `color-scheme: light dark` so native form controls, scrollbars and the default canvas switch too; no detection script is needed. **Drop the weight about one step:** light text on a dark ground looks heavier and slightly blurred at the edges, so a heading at 600 on light reads right at 500 on dark, and body text at 400 can go to about 350 with a variable font.
 
+**A worked set of values.** Page #09090B, card #18181B, popover #27272A, text #FAFAFA. Accents move up the scale as well: a blue that works for links on white, such as a 600 step, only reaches about 3.9:1 on that page colour, while its 400 step reaches about 7.8:1. Use the lighter step for text and links, and keep the stronger one for fills with a label checked on top.
+
 Do:
 - Layered surfaces signal elevation
 - Text tiers on one white: about 87% primary, 60% secondary, 38% disabled
 - Edges as a 1px white line at about 8% alpha, not a fixed grey
 - Photos dimmed to about 90% brightness; illustrations redrawn as a dark variant, not filtered
 - `color-scheme: light dark` so native controls and scrollbars follow the theme
+- A lighter step of the accent for text and links on dark
 
 Avoid:
 - Pure white body text glaring on dark
 - A saturated brand colour left unchanged on dark, glowing past its edges
+- Light theme colours simply inverted
 
 Note: **Real trade-off, not a free upgrade:** near-black elevation surfaces cost more battery on OLED than true black, and several of the lighter "elevated" surface tones can quietly fail WCAG contrast if not checked; a low-contrast button on a near-black surface is the classic miss. Run every elevated surface + text pair through the Color Accessibility check above before shipping; don't assume "near-black" is automatically accessible just because it isn't pure black. Two fair objections: saving battery can matter more than depth, and most of these techniques lower contrast; and an accent desaturated too far looks disabled. Treat the 87, 60 and 38 percent tiers, the 8% alpha hairline and the 90% photo brightness as sensible defaults to check, not rules, and keep the contrast check above.
 
@@ -353,6 +366,8 @@ Write the one-column version first, then add columns at breakpoints. Starting fr
 
 **Keep a rem term in fluid type.** A `clamp()` whose middle value is only `vw` ignores the browser’s text size setting, so someone who zooms text to 200% sees no change. Mix a rem part into the middle value, such as `clamp(1.5rem, 1rem + 2vw, 3rem)`, and check the page with text zoomed to 200%.
 
+**Fixed gutters, capped container, cards that flow.** Keep gutters at fixed sizes, for example 16px on a phone and 24px on a desktop, and let only the outer margins flex. Cap the container, not the page: the grid stops growing at about 1200px while backgrounds still run full width. Card lists can reflow without breakpoints using `repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`. With `auto-fit`, a filter that leaves one card stretches it across the whole row; use `auto-fill` on any list that can be filtered, so cards keep their size.
+
 Do:
 - Collapse columns per breakpoint (12→6→4→1)
 - `scrollbar-gutter: stable` on any scrolling element, so nothing shifts when a scrollbar appears
@@ -360,11 +375,15 @@ Do:
 - The one-column version written first, with columns added at breakpoints
 - `clamp()` for sizes that grow with the screen, `@container` for components that live in panels of different widths
 - Fluid type mixes rem into the middle value and still grows when text is zoomed
+- Fixed gutters, with the outer margins doing the flexing
+- A container capped at about 1200px
+- auto-fill on lists that can be filtered down to one card
 
 Avoid:
 - A media query for every small size change
 - Breaking the grid before establishing it
 - A scrolling panel with no reserved gutter, so its content nudges sideways the moment a scrollbar appears
+- One leftover card stretched across the row
 
 Code (CSS):
 
@@ -406,14 +425,22 @@ A round or organic icon shape needs to sit slightly larger than a square one to 
 
 **Live area, caps and joins.** Inside the 24px box, draw within a live area of about 20px, leaving 2px of padding so strokes and round shapes have room to overshoot. One stroke width goes with one cap and one join style for the whole set (round caps and round joins, for example), never round on some icons and square on others. **Snap to whole pixels:** keep coordinates on whole numbers so lines render sharp; with an odd stroke width (1px or 3px) place the line on a half pixel (x = 12.5) so the stroke fills whole pixels rather than blurring across two. **Few sizes, matched to text:** use three icon sizes at most, each paired with a text size, for example 16px icons beside 12 to 14px text, 20px beside 15 to 16px text and 24px beside 18 to 20px text. Optical centring of asymmetric glyphs and icon alignment to a label’s cap height are in Optical Corrections.
 
+**How much bigger.** Type designers draw a round O 1 to 3% taller than a flat H. Icon grids do the same: in a 24px box, a square fills about 18px and a circle about 20px. Triangles lose the most, so a play icon is drawn larger than the stop square beside it. Balance a row of logos by their visual area, never by equal height or equal width. Beside square app icons, round avatars need about 10% more size to look equal.
+
+**Choosing a set.** Use one icon set per product. The popular default set in a component library is a safe choice, but it is also why many products look alike. Matching the stroke to the weight of the text beside it makes any set look as if the same hand drew the icons and the words. A set with several weights can use its regular weight in the product and a richer one on the marketing pages.
+
 Do:
 - Snap to a fixed grid, one stroke weight
 - One cap and join style across the whole set
 - Three icon sizes at most, each paired with a text size
+- In a 24px box, squares at about 18px and circles at about 20px
+- Logos in a row balanced by area
+- One set per product, its stroke matched to the text weight
 
 Avoid:
 - Mixing fill and outline styles at random
 - Fractional coordinates that blur a 1px stroke across two pixels
+- A row of logos forced to the same height
 
 Code (CSS):
 
@@ -462,13 +489,22 @@ Code (CSS):
 
 Spacing alone is enough to group a UI without a single border or background colour. The trick is simply making the gap within a related group of elements noticeably smaller than the gap between separate groups. A label sitting 4px above its input and 24px above the next field group reads as belonging to that field, unambiguously, purely from the numbers. Equal spacing applied everywhere erases this signal entirely and forces someone to read labels carefully to figure out which field a stray line of helper text actually belongs to. Reach for the grouping signals in order: proximity first, since it’s free and the strongest of the three; similarity second, matching colour/shape/size to imply the same category; a visible divider only once proximity and similarity together still aren’t enough. A divider every 2-3 items is over-using the last resort, and nested cards inside cards is the sign to stop and regroup with spacing instead.
 
+**The rule in numbers.** Pick every gap from one scale (4, 8, 12, 16, 24, 32, 48, 64) and use about three of them on one screen: tight, default and section, for example 8, 16 and 32. A label sits about 8px from its own field and 24px from the field above. A section heading gets at least twice as much space above as below. A caption sits closer to its photo than to the next paragraph, at half the gap or less. On a wide row, keep a label and its value within about 600px of each other. A form’s button goes 16 to 24px under the last field; pinned in a far corner, it belongs to nothing. Let the parent own the spacing with `gap`, one value per role.
+
+**Leave room to start.** A screen with every pixel filled gives the eye nowhere to begin. As a guide, leave 30 to 50% of a screen empty on a page people read or decide on, and give the most important element at least twice the room of anything else. When you run out of space, remove one element before you shrink the gaps. Dense tools such as tables and dashboards sit below that range on purpose.
+
 Do:
 - Tight related fields, wider section breaks
 - Proximity, then similarity, then a divider, in that order
+- Every gap from one scale, about three values per screen
+- A button 16 to 24px under the last field
+- One element removed before any gap is shrunk
 
 Avoid:
 - Equal spacing everywhere, erasing hierarchy
 - Cards nested inside cards instead of just regrouping with space
+- One-off gaps such as 13, 15 or 19px
+- A label the same distance from two fields
 
 Code (CSS):
 
@@ -487,6 +523,8 @@ Real depth comes from stacking multiple shadow layers, not one blur value scaled
 
 **Five fixes for card shadows.** **1. Two layers, never one:** stop using a single shadow such as `0 4px 20px rgba(0,0,0,.25)`. Stack a tight contact shadow, `0 1px 2px rgba(24,24,27,.08)` (one pixel down, two of blur), with a wide lift shadow, `0 8px 24px rgba(24,24,27,.08)` (eight down, 24 of blur). **2. Tint, don’t blacken:** take the shadow colour from the background’s hue (zinc-900, rgb 24, 24, 27) at about 8%, never black at 25%. **3. Light from above:** x offset 0 and a positive y on every shadow in the UI, so nothing looks lit by two suns. **4. Elevation is a scale, not a guess:** shadow-1 for a card, shadow-2 for a dropdown, shadow-3 for a modal. Each component gets one level, and no component gets a custom shadow. **5. Dark mode:** shadows vanish on a dark page, so raise elevation with a lighter surface (for example #18181B) and a one-pixel border instead (Dark Mode, entry 04).
 
+**A quick recipe.** Choose how far the shadow drops, then double it for the blur: a card at 0 4px 8px, a menu at 0 12px 24px, a dialog at 0 24px 48px. Put the three in tokens and no component needs its own. The usual cause of a page with several suns is that every component arrived with its own shadow.
+
 Do:
 - Tint the glow to brand accent
 - Every shadow offset in the same direction
@@ -495,6 +533,7 @@ Do:
 - Shadow colour from the background’s hue at about 8%
 - One level per component from a three-step scale (card, dropdown, modal)
 - Dark mode: a lighter surface and a one-pixel border instead of a shadow
+- Blur at twice the drop, one pair per height, kept in tokens
 
 Avoid:
 - One flat drop shadow used everywhere
@@ -504,6 +543,8 @@ Avoid:
 - A shadow with a sideways x offset
 
 Variant: **Shadow tint, two variants.** Variant A: a neutral tint from the background’s own hue (zinc-900 at about 8%). Use when: resting cards, dropdowns and modals, which is every ordinary shadow. Variant B: a glow tinted to the brand accent. Use when: one highlighted or dragged element that should stand out from the rest, layered on top of its neutral shadow. Both kept on purpose.
+
+Variant: **Opacity as things rise, two variants.** Variant A: about the same opacity at every level, with several layers per shadow (this entry). Use when: the project already has layered shadow tokens. Variant B: slightly lower opacity at each level up, with one layer per shadow. Use when: using the quick recipe, where one large shadow at full strength looks heavy. Both kept on purpose.
 
 Code (CSS):
 
@@ -645,12 +686,18 @@ A UI built from independently-picked hex values (a pink here, a yellow there) re
 
 **Three deliberate harmonies.** When a palette needs more than one hue, pick it from a harmony rather than by eye. **Monochromatic:** one hue in several lightnesses, the calmest and the default for product UI. **Complementary:** two hues opposite on the colour wheel (blue and orange), one dominant and the other kept for a small accent, which gives the strongest contrast. **Analogous:** three neighbouring hues (blue, indigo, violet), which reads harmonious and suits illustration and marketing surfaces. Each chosen hue still gets its own tonal scale.
 
+**A grey scale that holds.** Count the greys in the stylesheet; it is often more than nine. **1.** Keep 9 to 11 steps, from 50 to 900, with no one-off values. **2.** Space the steps by perceived lightness (OKLCH), not by equal jumps in the hex value. **3.** Merge any grey less than 3 points of lightness from a step. **4.** Tint the greys with 2 to 4% of the brand hue. **5.** Give each step one job: surfaces, borders, secondary text, primary text. **6.** Secondary text must pass 4.5:1 on the darkest surface it can sit on. **7.** For dark mode, choose steps again instead of flipping the scale: page 900, cards 800, text 100. On photos and coloured banners, use borders with alpha, since no solid grey suits every background.
+
 Do:
 - One base hue expanded into a tonal scale
 - Extra hues chosen from a harmony: monochromatic, complementary or analogous
+- 9 to 11 greys spaced by perceived lightness, each with one job
+- Greys tinted with 2 to 4% of the brand hue
+- Near-duplicate greys merged into the nearest step
 
 Avoid:
 - Independently-picked hex values with no shared relationship
+- A light scale flipped upside down for dark mode
 
 Code (CSS):
 
@@ -710,4 +757,38 @@ Code (CSS):
 /* "Welcome back, Jordan" → a small inline sparkline next to the metric */
 /* ...and a bare "+12.5% from last month" badge: name the period, tabular digits, sparkline instead of the badge */
 .delta { font-variant-numeric: tabular-nums; }
+```
+
+## AI Landing Page Tells
+
+The dashboard tells above have a landing-page equivalent: same underlying habit (decoration standing in for a real decision), different surface. **The headline**, an adjective stacked on a vague noun ("Supercharge your workflow with AI"), becomes an outcome stated in plain text, no adjective required. **The blur**, a big ambient gradient glow sitting behind the hero doing pure decoration, gets replaced by putting the colour ON the product screenshot itself, so the accent colour is attached to something real instead of floating in the background. **Two buttons**, a primary and secondary CTA rendered at equal visual weight (both solid, both bright), becomes one true primary (solid) and one visibly quieter secondary (text link or ghost button). **The proof**, a generic "trusted by 10,000+ teams" stat with no attribution, becomes one specific customer quote with a name, role, and face attached; a single credible quote reads as more real than a big round number nobody can check. **Feature cards**, a row of icon-plus-adjective cards (a lightning bolt next to "Fast"), becomes a card that shows the actual product screen doing the thing, not an icon standing in for it.
+
+Do:
+- Outcome stated in plain text, not an adjective+noun headline
+- Colour lives on the product shot, not an ambient background glow
+- One true primary CTA, one visibly quieter secondary
+- One named, attributed quote over an uncheckable round-number stat
+
+Avoid:
+- Two equal-weight CTAs, especially both left-aligned in a row (breaks the primary/secondary scan pattern)
+
+Code (CSS):
+
+```css
+/* tell 01, plain-text outcome headline, not an adjective+noun template */
+/* "Supercharge your workflow with AI" → "Close the month in one afternoon." */
+
+/* tell 02, colour lives on the product, not an ambient decorative glow */
+.hero { background: var(--surface-base); } /* not radial-gradient(...) behind the hero */
+.hero-product-shot .accent-el { background: var(--accent); }
+
+/* tell 03, one true primary CTA, one visibly quieter secondary */
+.cta-primary   { background: var(--accent); color: #fff; }
+.cta-secondary { background: transparent; text-decoration: underline; font-weight: 500; }
+
+/* tell 04, one attributed quote beats an uncheckable stat */
+/* "Trusted by 10,000+ teams" → quote + name + role + avatar */
+
+/* tell 05, feature cards show the product, not an icon+adjective */
+.feature-card__media { /* real product screenshot, not an icon glyph */ }
 ```
